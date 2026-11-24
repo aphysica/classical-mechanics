@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
+	<title>Classical Mechanics</title>
 	<meta name="robots" content="index, follow">
 	<meta name="author" content="Alejandro A. Torassa">
 	<meta name="keywords" content="physics, classical mechanics, relational mechanics">
@@ -17,7 +18,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Spectral:wght@400;700&display=swap" rel="stylesheet">
 	<script>
-		MathJax = {
+		window.MathJax = {
 			loader: { load: ['ui/lazy'] },
 			options: {
 				lazyMargin: '800px'
@@ -27,26 +28,24 @@
 			}
 		};
 	</script>
-	<script async="async" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-	<title>Classical Mechanics</title>
+	<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 	<style>
 		*, *::before, *::after {
 			box-sizing: border-box;
+			padding: 0;
+			margin: 0;
 		}
-		html, body {
-			max-width: 100%;
-			overflow-x: hidden;
+		h1, h2 {
+			margin: 0.83em 0;
+		}
+		h3, ul, p {
+			margin: 1em 0;
 		}
 		html {
-			border: 0;
-			margin: 0;
-			padding: 0;
-			outline: 0;
-			font-size: 16px;
-			line-height: 1.4;
-			list-style: none;
-			list-style-type: none;
-			text-decoration: none;
+			font-size: 100%;
+			-webkit-text-size-adjust: 100%;
+			overflow-x: hidden;
+			overflow-x: clip;
 		}
 		body {
 			--color-bg: #ffffff;
@@ -57,7 +56,7 @@
 			--color-part: #363636;
 			--color-note: #c63636;
 			--color-border: #cccccc;
-			--color-link: #2883f3;
+			--color-link: #1b6ed6;
 
 			--font-family: 'Spectral', ui-serif, Georgia, serif;
 			--line-height: 1.4;
@@ -67,8 +66,12 @@
 			--fs-mathjax: 105%;
 
 			max-width: 75ch;
+			min-height: 100vh;
+			min-height: 100dvh;
 			margin: 0 auto;
-			padding: 1rem 1.5rem;
+			padding: 0 1.5rem;
+			overflow-x: hidden;
+			overflow-x: clip;
 
 			font-family: var(--font-family);
 			line-height: var(--line-height);
@@ -76,15 +79,16 @@
 			color: var(--color-text);
 			font-size: var(--fs-body);
 			text-align: justify;
+			-webkit-font-smoothing: antialiased;
 			transition: background-color 0.3s ease, color 0.3s ease, font-family 0.3s ease;
 		}
 		body.dark-mode {
 			--color-bg: #303030;
-			--color-text: #efefef;
+			--color-text: #dedede;
 			--color-title: #70a6d4;
 			--color-h2: #b2caf5;
-			--color-strong: #efefef;
-			--color-part: #dfdfdf;
+			--color-strong: #f2f2f2;
+			--color-part: #c7c7c7;
 			--color-note: #f28b82;
 			--color-border: #555555;
 			--color-link: #6ea8fe;
@@ -97,17 +101,33 @@
 			--fs-h2: 180%;
 			--fs-mathjax: 116.4%;
 		}
+		body.align-left {
+			text-align: left;
+		}
 		#myTitle, h2 {
 			text-align: left;
+			text-wrap: balance;
 			transition: color 0.3s ease;
 		}
 		#myTitle {
+			padding-top: 0.6rem;
 			color: var(--color-title);
 			font-size: var(--fs-title);
 		}
 		h2 {
 			color: var(--color-h2);
 			font-size: var(--fs-h2);
+		}
+		[data-back-to-toc] {
+			cursor: pointer;
+			user-select: none;
+			-webkit-user-select: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+		[data-back-to-toc]:hover::after {
+			content: " ↑";
+			font-size: 0.75em;
+			opacity: 0.6;
 		}
 		.strong {
 			color: var(--color-strong);
@@ -120,11 +140,16 @@
 			transition: color 0.3s ease;
 		}
 		a {
-			outline: none;
 			color: var(--color-link);
 			text-decoration: none;
 			word-break: break-word;
-			overflow-wrap: break-word;
+			overflow-wrap: anywhere;
+		}
+		a:focus-visible,
+		.toolbar button:focus-visible {
+			outline: 2px solid var(--color-link);
+			outline-offset: 2px;
+			border-radius: 3px;
 		}
 		ul {
 			list-style: none;
@@ -159,30 +184,48 @@
 			text-align: left;
 			overflow-x: auto;
 			overflow-y: hidden;
+			overflow-y: clip;
 			padding: 0.35em 0;
+			overscroll-behavior-x: contain;
 		}
 		.toolbar {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.5em;
-			margin: 2.5em 0;
+			display: grid;
+			grid-template-columns: repeat(8, 1fr);
+			gap: 0.5rem;
+			max-width: 32rem;
+			margin: 2.2em 0;
 		}
 		.toolbar button {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 2.25rem;
+			padding: 0 0.45rem;
 			background: transparent;
 			color: var(--color-text);
 			border: 1px solid var(--color-border);
 			border-radius: 4px;
-			padding: 0.25em 0.65em;
 			font-family: inherit;
-			font-size: 1.02rem;
+			font-size: 0.95rem;
+			white-space: nowrap;
 			cursor: pointer;
 			opacity: 0.85;
-			transition: opacity 0.2s ease, border-color 0.3s ease;
+			-webkit-tap-highlight-color: transparent;
+			transition: opacity 0.2s ease, border-color 0.3s ease, transform 0.12s ease;
 		}
-		.toolbar button:hover {
+		.toolbar .btn-wide {
+			grid-column: span 2;
+		}
+		@media (hover: hover) {
+			.toolbar button:hover {
+				opacity: 1;
+				border-color: var(--color-title);
+			}
+		}
+		.toolbar button:active {
 			opacity: 1;
 			border-color: var(--color-title);
+			transform: scale(0.97);
 		}
 		footer {
 			margin-top: 3em;
@@ -192,42 +235,77 @@
 		}
 		@media (max-width: 600px) {
 			body {
-				padding: 0.75rem;
+				padding: 0 1rem;
 			}
+			.toolbar {
+				grid-template-columns: repeat(4, 1fr);
+				max-width: 17.5rem;
+				margin-left: auto;
+				margin-right: auto;
+			}
+			body.align-left .toolbar {
+				margin-left: 0;
+				margin-right: 0;
+			}
+			#btnTheme { order: 1; }
+			#btnFont { order: 2; }
+			#btnAlign { order: 3; }
+			#btnReset { order: 4; }
+			#btnZoomOut { order: 5; }
+			#btnZoomIn { order: 6; }
 		}
 	</style>
 </head>
 <body>
 
 <script>
-	if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-mode");
-	if (localStorage.getItem("font") === "sans") document.body.classList.add("sans-serif");
-	const savedZoom = localStorage.getItem("zoom");
-	if (savedZoom) document.documentElement.style.fontSize = savedZoom + "px";
+	try {
+		if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark-mode");
+		if (localStorage.getItem("font") === "sans") document.body.classList.add("sans-serif");
+		if (localStorage.getItem("align") === "left") document.body.classList.add("align-left");
+		const savedZoom = localStorage.getItem("zoom");
+		if (savedZoom) document.documentElement.style.fontSize = `${savedZoom}px`;
+	} catch (e) {}
 </script>
+
+<main>
+
+<article>
+
+<header>
 
 <h1 id="myTitle">Classical Mechanics</h1>
 
 <p>A logical, epistemological and ontological analysis of classical mechanics.</p>
 
 <div class="toolbar">
-	<button id="btnTheme" type="button" onclick="myTheme();">Dark</button>
-	<button id="btnFont" type="button" onclick="myFont();">Sans-serif</button>
-	<button type="button" onclick="changeSize(-1);" title="Decrease font size">A−</button>
-	<button type="button" onclick="changeSize(1);" title="Increase font size">A+</button>
+	<button id="btnTheme" class="btn-wide" type="button">Dark</button>
+	<button id="btnFont" class="btn-wide" type="button">Sans-serif</button>
+	<button id="btnZoomOut" type="button" title="Decrease font size">A−</button>
+	<button id="btnZoomIn" type="button" title="Increase font size">A+</button>
+	<button id="btnAlign" type="button" title="Toggle text alignment"></button>
+	<button id="btnReset" type="button" title="Reset settings">↺</button>
 </div>
 
 <p class="note"><i>17/11/2026 : What's new : Forces of Nature, Newton's Third Law, Newton's Second Law, Annexes and Appendices, and Newton's First Law.</i></p>
 <p class="note"><i>Article under constant revision and evolution, with no set completion date yet.</i></p>
-<p class="note"><i>Author: Alejandro A. Torassa (ORCID: <a href='https://orcid.org/0000-0002-1389-247X'>0000-0002-1389-247X</a>)</i></p>
-<p class="note"><i>Comments and Suggestions: <a href='https://aphysica.github.io/torassa/abs/200'>Contact</a> (Thank you!)</i></p>
-<p class="note" style="margin-bottom: 3em;"><i>(&nbsp;v1.0.4 b&nbsp;) : <a href='https://doi.org/rwb6'>https://doi.org/rwb6</a></i></p>
+<p class="note"><i>Author: Alejandro A. Torassa (&nbsp;ORCID: <a href='https://orcid.org/0000-0002-1389-247X'>0000-0002-1389-247X</a>&nbsp;)</i></p>
+<p class="note"><i>Comments and Suggestions: <a href='https://aphysica.github.io/torassa/abs/200'>Contact</a> (&nbsp;Thank you!&nbsp;)</i></p>
+<p class="note"><i>(&nbsp;v1.0.4 b&nbsp;) : <a href='https://doi.org/rwb6'>https://doi.org/rwb6</a> (&nbsp;<a class="note" href="https://creativecommons.org/licenses/by/4.0/">cc-by-4.0</a>&nbsp;)</i></p>
 
-<h2>Introduction</h2>
+</header>
+
+<section aria-labelledby="intro">
+
+<h2 id="intro">Introduction</h2>
 
 <p>Classical mechanics is divided according to its mathematical formalism into: Newtonian mechanics (also called vectorial mechanics), d'alembertian mechanics (also called relational mechanics), Lagrangian mechanics and Hamiltonian mechanics (all these models are observationally equivalent to each other). This article presents a logical, epistemological and ontological analysis of Newtonian mechanics in particular and of theoretical physics in general (mainly, this article presents a logical, epistemological and ontological analysis of Newtonian particle dynamics for inertial and non-inertial reference frames).</p>
 
-<h2>Index</h2>
+</section>
+
+<nav aria-labelledby="index">
+
+<h2 id="index">Contents</h2>
 
 <p class="strong">PART I</p>
 
@@ -269,7 +347,13 @@
 
 <p><a href="#AN">4. Annexes and</a>&nbsp;<a href="#AP">Appendices</a></p>
 
-<h2 class="part">PART I</h2>
+</nav>
+
+<section aria-labelledby="part-1">
+
+<h2 id="part-1" class="part">PART I</h2>
+
+<section aria-labelledby="T01">
 
 <h2 id="T01">Newton's First Law</h2>
 
@@ -292,6 +376,10 @@
 <p>But let us return to the initial topic of the article, because as Newton's first law is now stated then it can be stated that in our Universe Newton's first law is deduced from Newton's second law, since if the forces acting on a particle are balanced then the net force is equal to zero and, therefore, the acceleration of the particle is also equal to zero, which means that the particle is in a state of rest or of uniform rectilinear motion.</p>
 
 <p>This which seems to be a flaw of Newtonian dynamics can be something good, because now it is possible to unify Newton's first law with Newton's second law (that is, to include Newton's first law in Newton's second law). Then, so that Newton's second law can be corroborated or refuted in a type of Universe in which it is possible to find particles on which no force acts, it would only be necessary to make the following clarification: in Newton's second law, if no force whatsoever acts on a particle then this must be interpreted as if a net force equal to zero were acting on the particle.</p>
+
+</section>
+
+<section aria-labelledby="T02">
 
 <h2 id="T02">Newton's Second Law</h2>
 
@@ -337,6 +425,10 @@
 
 </ul>
 
+</section>
+
+<section aria-labelledby="T03">
+
 <h2 id="T03">Newton's Third Law</h2>
 
 <p class="strong"><i>If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$</i></p>
@@ -361,6 +453,10 @@
 
 <p>Finally, it is essential to understand that the eventual invalidity or violation of Newton's third law does not compromise the validity of the second law in any way (nor, by extension, that of the first). Despite the traditional belief that presents the three laws as a monolithic and indissoluble block, the dynamics of a particle operates in a fully consistent manner through $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$, even when the principles of action and reaction (in their weak and strong versions) cease to hold universally.&nbsp;<a href="#N131">[N131]</a></p>
 
+</section>
+
+<section aria-labelledby="T04">
+
 <h2 id="T04">Forces of Nature</h2>
 
 <p>In the usual didactic development of physics, expressions such as Newton's universal law of gravitation or Coulomb's law are typically qualified as "empirical laws discovered experimentally". However, under rigorous epistemological analysis, <b>such formulations do not operate as inductive empirical laws, but as constitutive definitions of the physical model</b>.</p>
@@ -381,7 +477,15 @@
 
 <p>Finally, this epistemological conception clarifies how the theory behaves in the face of empirical refutation. By upholding a closed set of interaction definitions, any systematic discrepancy between the predicted and the observed acceleration forces a strict bifurcation: either the set is formally extended by incorporating a new properly coupled constitutive interaction, or it is acknowledged that the structural limits of validity of the paradigm itself have been reached, giving way to deeper theoretical frameworks.</p>
 
-<h2 class="part">PART II</h2>
+</section>
+
+</section>
+
+<section aria-labelledby="part-2">
+
+<h2 id="part-2" class="part">PART II</h2>
+
+<section aria-labelledby="T05">
 
 <h2 id="T05">Equation of Motion</h2>
 
@@ -389,41 +493,85 @@
 
 <p>In development&nbsp;...</p>
 
+</section>
+
+<section aria-labelledby="T06">
+
 <h2 id="T06">Theoretical Issue</h2>
 
 <p>In development&nbsp;...</p>
+
+</section>
+
+<section aria-labelledby="T07">
 
 <h2 id="T07">Theoretical Solution 1</h2>
 
 <p>In development&nbsp;...</p>
 
+</section>
+
+<section aria-labelledby="T08">
+
 <h2 id="T08">Theoretical Solution 2</h2>
 
 <p>In development&nbsp;...</p>
 
-<h2 class="part">PART III</h2>
+</section>
+
+</section>
+
+<section aria-labelledby="part-3">
+
+<h2 id="part-3" class="part">PART III</h2>
+
+<section aria-labelledby="T09">
 
 <h2 id="T09">Linear Momentum</h2>
 
 <p>In development&nbsp;...</p>
 
+</section>
+
+<section aria-labelledby="T10">
+
 <h2 id="T10">Angular Momentum</h2>
 
 <p>In development&nbsp;...</p>
+
+</section>
+
+<section aria-labelledby="T11">
 
 <h2 id="T11">Work and Energy</h2>
 
 <p>In development&nbsp;...</p>
 
+</section>
+
+<section aria-labelledby="T12">
+
 <h2 id="T12">Conservation Laws</h2>
 
 <p>In development&nbsp;...</p>
 
-<h2 class="part">PART IV</h2>
+</section>
+
+</section>
+
+<section aria-labelledby="part-4">
+
+<h2 id="part-4" class="part">PART IV</h2>
+
+<section aria-labelledby="O0">
 
 <h2 id="O0">General Observations</h2>
 
 <p>In development&nbsp;...</p>
+
+</section>
+
+<section aria-labelledby="B0">
 
 <h2 id="B0">References and Bibliography</h2>
 
@@ -499,23 +647,27 @@
 
 <p id="B12">[B12] A. Carpio, Principles of Philosophy, (1974).</p>
 
+</section>
+
+<section aria-labelledby="N0">
+
 <h2 id="N0">Notes and Clarifications</h2>
 
-<p id="N111"><b>[N111]</b></p>
+<p class="top" id="N111"><b>[N111]</b></p>
 
-<p><b>Newton's First Law</b></p>
+<h3>Newton's First Law</h3>
 
 <p>Newton's first law (&nbsp;and above all Galileo Galilei's, of course&nbsp;) has an enormous historical importance since it establishes, contrary to what Aristotle's philosophy postulated, that a particle, in order to continue in its state of uniform rectilinear motion, does not need any external agent. Therefore, this law completely changed the way of conceiving the Universe. But more than 300 years have passed since Newton's publication <a href="#R01">[R01]</a> and this article is a contemporary analysis. Moreover, Newton's first law was not postulated as it is postulated in this article, since this article does not intend to be a detailed historical description of classical mechanics but rather a theoretical-philosophical analysis of classical mechanics.</p>
 
-<p id="N121"><b>[N121]</b></p>
+<p class="top" id="N121"><b>[N121]</b></p>
 
-<p><b>Newton's Second Law</b></p>
+<h3>Newton's Second Law</h3>
 
 <p>There exists an alternative epistemological approach (&nbsp;historically associated with Mach-type views <a href="#R08">[R08]</a>&nbsp;) in which inertial mass is not defined <i>a priori</i> by the theory, but is empirically deduced upon experimentally verifying that the quotient between the net force and the acceleration obtained on the same particle turns out to be a constant value $( \, \|{{\mathbf{F}}_i}\| \hspace{+0.060em} / \|{\vec{a}}_{\hspace{+0.045em}i}\| \,=\, k_{\hspace{+0.045em}i} \, )$, then defining that experimental constant as the inertial mass $( \, m_i \doteq k_{\hspace{+0.045em}i} \, )$. However, this work does not adopt that path, because the empirical route runs into an insurmountable obstacle: in states of rest or of uniform rectilinear motion (URM), the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is null, which renders the operational quotient inapplicable and prevents the inertial mass from being defined in those states. Even more seriously, since the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is not a quantity invariant under transformations between reference frames, defining the inertial mass $( \, m_i \, )$ from $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ would turn a supposedly intrinsic property of matter into an observer-dependent magnitude, destroying its status as a scalar constant characteristic of the particle. According to this work, defining <i>a priori</i> the inertial mass as a constant scalar intrinsic to the particle (just as the electric charge and the gravitational mass are defined) is the only way to avoid this kinematic chaos and preserve the logical consistency of dynamics.</p>
 
-<p id="N131"><b>[N131]</b></p>
+<p class="top" id="N131"><b>[N131]</b></p>
 
-<p><b>Newton's Third Law</b></p>
+<h3>Newton's Third Law</h3>
 
 <p>There is a common tendency in classical physics textbooks to present Newton's three laws as a monolithic and indissoluble block, implicitly suggesting that modifying or falsifying the third law would bring about the instantaneous collapse of the entire dynamical edifice. However, a rigorous axiomatic analysis demonstrates that this is epistemologically false.</p>
 
@@ -535,9 +687,9 @@
 
 <p>Therefore, Newton's third law is not a foundational dogma of dynamics nor a logical requirement for the validity of the second law, but a <b>particular symmetry condition</b> —typical of static central forces— that acts as a bridge and historical hinge toward field physics. Understanding this formal freedom liberates classical mechanics from its dogmatic rigidity and restores it to its true category: a representative and deductive model of nature, flexible and open to generalizations.</p>
 
-<p id="N141"><b>[N141]</b></p>
+<p class="top" id="N141"><b>[N141]</b></p>
 
-<p><b>Forces of Nature</b></p>
+<h3>Forces of Nature</h3>
 
 <p>As a methodological roadmap, consider a classical universe governed exclusively by two fundamental interactions: gravitation and electrostatics.</p>
 
@@ -585,9 +737,9 @@
 
 <p>In this way, the dynamical equation $( \, {\mathbf{F}}_{\hspace{+0.045em}i} = m_i \, \vec{a}_{\hspace{+0.045em}i} \, )$ acquires full empirical and falsifiable content, with no room for improvised terms.</p>
 
-<p id="N142"><b>[N142]</b></p>
+<p class="top" id="N142"><b>[N142]</b></p>
 
-<p><b>Forces of Nature</b></p>
+<h3>Forces of Nature</h3>
 
 <p>From a purely logical and computational perspective, the formulation of classical mechanics can be understood as a progressive process of <b>code compression and refactoring</b>. Far from diminishing the merit of the Newtonian architecture, this reading highlights the brilliance of its design: the creation of abstractions capable of synthesizing an immense amount of empirical data into an elegant and executable interface.</p>
 
@@ -620,9 +772,13 @@
 
 <p>Under this epistemological lens, it becomes evident that Newton's second law is the <b>kernel or main execution engine</b>, while the force of gravity and the rest of the interactions are <b>input definitions (&nbsp;inputs&nbsp;)</b> created by physicists to feed said engine. Confusing a force definition with a fundamental law of dynamics is equivalent to confusing the body of an auxiliary function with the compiler itself.</p>
 
+</section>
+
+<section aria-labelledby="AN">
+
 <h2 id="AN">Annexes</h2>
 
-<h3>Annex I</h3>
+<h3 class="top">Annex I</h3>
 
 <h3>Newtonian Mechanics</h3>
 
@@ -680,7 +836,7 @@
 
 <p>Newtonian $\doteq {\mathbf{F}}_i$ (&nbsp;${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames&nbsp;)</p>
 
-<h3>Annex II</h3>
+<h3 class="top">Annex II</h3>
 
 <h3>D'Alembertian Mechanics</h3>
 
@@ -738,7 +894,7 @@
 
 <p>D'Alembertian $\doteq {\mathbf{T}}_i$ (&nbsp;${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames&nbsp;)</p>
 
-<h3>Annex III</h3>
+<h3 class="top">Annex III</h3>
 
 <h3>Lagrangian Mechanics</h3>
 
@@ -752,7 +908,7 @@
 
 <p>In development&nbsp;...<br></p>
 
-<h3>Annex IV</h3>
+<h3 class="top">Annex IV</h3>
 
 <h3>Hamiltonian Mechanics</h3>
 
@@ -766,7 +922,7 @@
 
 <p>In development&nbsp;...<br></p>
 
-<h3>General Observations</h3>
+<h3 class="top">General Observations</h3>
 
 <ul>
 	
@@ -790,13 +946,17 @@
 
 </ul>
 
+</section>
+
+<section aria-labelledby="AP">
+
 <h2 id="AP">Appendices</h2>
 
-<h3>Appendix I</h3>
+<h3 class="top">Appendix I</h3>
 
 <h3>Kinematic Magnitudes</h3>
 
-<p><b>The Radial Magnitudes:</b> The radial magnitudes (&nbsp;${r} , {\dot{r}} , {\ddot{r}}$&nbsp;) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
+<p><b>1. The Radial Magnitudes:</b> The radial magnitudes (&nbsp;${r} , {\dot{r}} , {\ddot{r}}$&nbsp;) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
 
 <ul>
 
@@ -808,7 +968,7 @@
 
 </ul>
 
-<p><b>The Scalar Magnitudes:</b> The scalar magnitudes (&nbsp;${\tau} , {\dot{\tau}} , {\ddot{\tau}}$&nbsp;) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
+<p><b>2. The Scalar Magnitudes:</b> The scalar magnitudes (&nbsp;${\tau} , {\dot{\tau}} , {\ddot{\tau}}$&nbsp;) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
 
 <ul>
 
@@ -820,7 +980,7 @@
 
 </ul>
 
-<p><b>The Relational Magnitudes:</b> The relational magnitudes (&nbsp;${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$&nbsp;) are vector magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
+<p><b>3. The Relational Magnitudes:</b> The relational magnitudes (&nbsp;${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$&nbsp;) are vector magnitudes and are invariant under transformations between inertial and non-inertial frames.</p>
 
 <ul>
 	
@@ -832,7 +992,7 @@
 
 </ul>
 
-<h3 id="AP02">Appendix II</h3>
+<h3 class="top" id="AP02">Appendix II</h3>
 
 <h3>D'Alembertian Mechanics</h3>
 
@@ -842,7 +1002,7 @@
 
 <p>In contemporary scientific literature, there are several paths of development towards this objective, among them:</p>
 
-<p><b>Weber-Assis Relational Mechanics:</b> A proposal that deduces the fictitious forces and the ordinary inertial force from a Weber-type gravitational force due to the interaction of the gravitational masses of the Universe, although with deviations with respect to classical Newtonian observational equivalence.</p>
+<p><b>1. Weber-Assis Relational Mechanics:</b> A proposal that deduces the fictitious forces and the ordinary inertial force from a Weber-type gravitational force due to the interaction of the gravitational masses of the Universe, although with deviations with respect to classical Newtonian observational equivalence.</p>
 
 <ul>
 
@@ -850,7 +1010,7 @@
 
 </ul>
 
-<p><b>Kinetic Force (Torassa):</b> A formulation where the term ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ (&nbsp;the relational inertial force&nbsp;) emerges directly as the net force of a real constitutive interaction, restoring the dynamic and relational character to the system without losing observational equivalence.</p>
+<p><b>2. Kinetic Force (Torassa):</b> A formulation where the term ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ (&nbsp;the relational inertial force&nbsp;) emerges directly as the net force of a real constitutive interaction, restoring the dynamic and relational character to the system without losing observational equivalence.</p>
 
 <ul>
 
@@ -864,7 +1024,7 @@
 
 </ul>
 
-<p><b>Gravitational Scalar Field Mechanism (Torassa):</b> A cosmological approach where the acceleration of gravitational mass interacts with a non-zero background scalar field (&nbsp;supported by the strictly positive nature of gravitational mass in the Universe&nbsp;). This field acts in a manner analogous to a classical Higgs field, causing the acceleration to appear in the equation of motion identically to how the velocity of a charge appears in the Lorentz force.</p>
+<p><b>3. Gravitational Scalar Field Mechanism (Torassa):</b> A cosmological approach where the acceleration of gravitational mass interacts with a non-zero background scalar field (&nbsp;supported by the strictly positive nature of gravitational mass in the Universe&nbsp;). This field acts in a manner analogous to a classical Higgs field, causing the acceleration to appear in the equation of motion identically to how the velocity of a charge appears in the Lorentz force.</p>
 
 <ul>
 
@@ -872,7 +1032,7 @@
 
 </ul>
 
-<h3>Appendix III</h3>
+<h3 class="top">Appendix III</h3>
 
 <h3>Lagrangian Mechanics</h3>
 
@@ -888,42 +1048,112 @@
 
 <p>In development&nbsp;...<br></p>
 
-<h3>Appendix IV</h3>
+<h3 class="top">Appendix IV</h3>
 
 <h3>Hamiltonian Mechanics</h3>
 
 <p>In development&nbsp;...</p>
 
-	<footer>
-		<p><a href='https://github.com/aphysica'>&#160;github.com&#160;</a></p>
-	</footer>
+</section>
+
+</section>
+
+</article>
+
+</main>
+
+<footer>
+	<p><a href='https://github.com/aphysica'>&#160;github.com&#160;</a></p>
+</footer>
 
 <script>
-	function updateLabels() {
-		document.getElementById("btnTheme").textContent =
-			document.body.classList.contains("dark-mode") ? "Light" : "Dark";
-		document.getElementById("btnFont").textContent =
-			document.body.classList.contains("sans-serif") ? "Serif" : "Sans-serif";
-	}
-	updateLabels();
+	const btnTheme = document.getElementById("btnTheme");
+	const btnFont = document.getElementById("btnFont");
+	const btnZoomOut = document.getElementById("btnZoomOut");
+	const btnZoomIn = document.getElementById("btnZoomIn");
+	const btnAlign = document.getElementById("btnAlign");
+	const btnReset = document.getElementById("btnReset");
 
-	function myTheme() {
-		const isDark = document.body.classList.toggle("dark-mode");
-		localStorage.setItem("theme", isDark ? "dark" : "light");
-		updateLabels();
+	const storage = {
+		set(key, val) {
+			try { localStorage.setItem(key, val); } catch (e) {}
+		},
+		clear() {
+			try {
+				["theme", "font", "align", "zoom"].forEach((k) => localStorage.removeItem(k));
+			} catch (e) {}
+		}
+	};
+
+	function updateLabels() {
+		btnTheme.textContent = document.body.classList.contains("dark-mode") ? "Light" : "Dark";
+		btnFont.textContent = document.body.classList.contains("sans-serif") ? "Serif" : "Sans-serif";
+		btnAlign.innerHTML = document.body.classList.contains("align-left")
+			? '<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>'
+			: '<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h15"/></svg>';
 	}
-	function myFont() {
-		const isSans = document.body.classList.toggle("sans-serif");
-		localStorage.setItem("font", isSans ? "sans" : "serif");
-		updateLabels();
-	}
+
 	function changeSize(delta) {
 		const root = document.documentElement;
 		const current = parseFloat(getComputedStyle(root).fontSize) || 16;
-		const next = Math.min(22, Math.max(13, current + delta));
-		root.style.fontSize = next + "px";
-		localStorage.setItem("zoom", next);
+		const next = Math.min(32, Math.max(8, current + delta));
+		root.style.fontSize = `${next}px`;
+		storage.set("zoom", next);
 	}
+
+	btnTheme.addEventListener("click", () => {
+		const isDark = document.body.classList.toggle("dark-mode");
+		storage.set("theme", isDark ? "dark" : "light");
+		updateLabels();
+	});
+
+	btnFont.addEventListener("click", () => {
+		const isSans = document.body.classList.toggle("sans-serif");
+		storage.set("font", isSans ? "sans" : "serif");
+		updateLabels();
+	});
+
+	btnZoomOut.addEventListener("click", () => changeSize(-1));
+	btnZoomIn.addEventListener("click", () => changeSize(1));
+
+	btnAlign.addEventListener("click", () => {
+		const isLeft = document.body.classList.toggle("align-left");
+		storage.set("align", isLeft ? "left" : "justify");
+		updateLabels();
+	});
+
+	btnReset.addEventListener("click", () => {
+		document.body.classList.remove("dark-mode", "sans-serif", "align-left");
+		document.documentElement.style.fontSize = "";
+		storage.clear();
+		updateLabels();
+	});
+
+	const indexEl = document.getElementById("index");
+	if (indexEl) {
+		document.querySelectorAll("h2:not(#index):not(#intro):not(.part), .top").forEach((el) => {
+			el.dataset.backToToc = "";
+			el.title = "Back to contents";
+			el.setAttribute("role", "button");
+			el.tabIndex = 0;
+
+			const goIndex = () => {
+				const sel = window.getSelection();
+				if (sel) sel.removeAllRanges();
+				indexEl.scrollIntoView();
+			};
+
+			el.addEventListener("click", goIndex);
+			el.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					goIndex();
+				}
+			});
+		});
+	}
+
+	updateLabels();
 </script>
 
 </body>
