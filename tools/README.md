@@ -31,7 +31,7 @@ pip install beautifulsoup4
 
 ## Licenses
 
-* **Content and article:** Distributed under the [CC-BY-4.0](https://creativecommons.org) license.
+* **Content and article:** Distributed under the [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) license.
 * **Tools and scripts (`/tools`):** Source code distributed under the [MIT](../tools/LICENSE) license.
 
 ---
