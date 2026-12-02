@@ -114,6 +114,24 @@
 			color: var(--color-title);
 			font-size: var(--fs-title);
 		}
+		#myName {
+			font-size: 1.08em;
+			line-height: 1.2;
+			margin-bottom: 1.25rem;
+		}
+		#myLicense {
+			margin-top: 0;
+			margin-bottom: 1.25rem;
+		}
+		#myDate {
+			margin-top: 0;
+		}
+		#myAbstract {
+			font-size: 0.93em;
+		}
+		#myKeywords {
+			font-size: 0.93em;
+		}
 		h2 {
 			color: var(--color-h2);
 			font-size: var(--fs-h2);
@@ -136,6 +154,7 @@
 			color: var(--color-part);
 		}
 		.note {
+			font-size: 0.93em;
 			color: var(--color-note);
 			transition: color 0.3s ease;
 		}
@@ -168,6 +187,11 @@
 			font-size: 1.25em;
 			line-height: 1.1;
 			font-family: Arial, sans-serif;
+		}
+		hr {
+			margin: 1.8em 0;
+			text-align: center;
+			border-top: 1px solid var(--color-border);
 		}
 		.liver {
 			margin-bottom: 0.45em;
@@ -233,6 +257,9 @@
 			text-align: center;
 			border-top: 1px solid var(--color-border);
 		}
+		.only-movil {
+			display: none;
+		}
 		@media (max-width: 600px) {
 			body {
 				padding: 0 1rem;
@@ -240,12 +267,22 @@
 			.toolbar {
 				grid-template-columns: repeat(4, 1fr);
 				max-width: 17.5rem;
-				margin-left: auto;
-				margin-right: auto;
 			}
-			body.align-left .toolbar {
-				margin-left: 0;
-				margin-right: 0;
+			.only-pc {
+				display: none;
+			}
+			.cc-text {
+				font-size: 0;
+			}
+			.cc-text::after {
+				content: "CC";
+				font-size: 1.25rem;
+			}
+			body.sans-serif .cc-text::after {
+				font-size: 1.08rem;
+			}
+			.only-movil {
+				display: inline;
 			}
 			#btnTheme { order: 1; }
 			#btnFont { order: 2; }
@@ -276,7 +313,11 @@
 
 <h1 id="myTitle">Classical Mechanics</h1>
 
-<p>A logical, epistemological and ontological analysis of classical mechanics.</p>
+<p id="myName">Alejandro A. Torassa</p>
+
+<p id="myLicense"><span class="cc-text">Creative Commons</span> Attribution 4.0 License</p>
+
+<p id="myDate"><a id="myOrcid" href='https://orcid.org/0000-0002-1389-247X'><small>ORCID</small></a>&nbsp; &sect; &nbsp;(&nbsp;<span id="myYear">2026</span>&nbsp;)<span class="only-pc"> · <span id="myLocal">Buenos Aires</span> ·</span><span class="only-movil">&nbsp;</span> <span id="myCountry">Argentina</span></p>
 
 <div class="toolbar">
 	<button id="btnTheme" class="btn-wide" type="button">Dark</button>
@@ -287,11 +328,17 @@
 	<button id="btnReset" type="button" title="Reset settings">↺</button>
 </div>
 
-<p class="note"><i>17/11/2026 : What's new : Forces of Nature, Newton's Third Law, Newton's Second Law, Annexes and Appendices, and Newton's First Law.</i></p>
+<p id="myAbstract">Abstract: This article presents a logical, epistemological, and ontological analysis of classical mechanics. The first part examines Newton's three laws and the forces of nature (such as gravitational force, electrostatic force, etc.).</p>
+
+<p id="myKeywords" style="margin-top: -0.3em;">Keywords: Classical mechanics · Philosophy of physics · Newton's laws of motion · Epistemology · Ontology · Forces of nature.</p>
+
+<hr>
+
+<p class="note"><i>02/12/2026 · (&nbsp;v1.0.5&nbsp;) · What's new : Part I, Annexes, and Appendices.</i></p>
 <p class="note"><i>Article under constant revision and evolution, with no set completion date yet.</i></p>
-<p class="note"><i>Author: Alejandro A. Torassa (&nbsp;ORCID: <a href='https://orcid.org/0000-0002-1389-247X'>0000-0002-1389-247X</a>&nbsp;)</i></p>
-<p class="note"><i>Comments and Suggestions: <a href='https://aphysica.github.io/torassa/abs/200'>Contact</a> (&nbsp;Thank you!&nbsp;)</i></p>
-<p class="note"><i>(&nbsp;v1.0.4 b&nbsp;) : <a href='https://doi.org/rwb6'>https://doi.org/rwb6</a> (&nbsp;<a class="note" href="https://creativecommons.org/licenses/by/4.0/">cc-by-4.0</a>&nbsp;)</i></p>
+<p class="note"><i>Comments and Suggestions: <a href='https://aphysica.github.io/torassa/abs/200'>Contact</a> (&nbsp;Thank you!&nbsp;) · Doi: <a href='https://doi.org/rwb6'>https://doi.org/rwb6</a></i></p>
+
+<hr>
 
 </header>
 
@@ -655,19 +702,13 @@
 
 <p class="top" id="N111"><b>[N111]</b></p>
 
-<h3>Newton's First Law</h3>
-
 <p>Newton's first law (&nbsp;and above all Galileo Galilei's, of course&nbsp;) has an enormous historical importance since it establishes, contrary to what Aristotle's philosophy postulated, that a particle, in order to continue in its state of uniform rectilinear motion, does not need any external agent. Therefore, this law completely changed the way of conceiving the Universe. But more than 300 years have passed since Newton's publication <a href="#R01">[R01]</a> and this article is a contemporary analysis. Moreover, Newton's first law was not postulated as it is postulated in this article, since this article does not intend to be a detailed historical description of classical mechanics but rather a theoretical-philosophical analysis of classical mechanics.</p>
 
 <p class="top" id="N121"><b>[N121]</b></p>
 
-<h3>Newton's Second Law</h3>
-
 <p>There exists an alternative epistemological approach (&nbsp;historically associated with Mach-type views <a href="#R08">[R08]</a>&nbsp;) in which inertial mass is not defined <i>a priori</i> by the theory, but is empirically deduced upon experimentally verifying that the quotient between the net force and the acceleration obtained on the same particle turns out to be a constant value $( \, \|{{\mathbf{F}}_i}\| \hspace{+0.060em} / \|{\vec{a}}_{\hspace{+0.045em}i}\| \,=\, k_{\hspace{+0.045em}i} \, )$, then defining that experimental constant as the inertial mass $( \, m_i \doteq k_{\hspace{+0.045em}i} \, )$. However, this work does not adopt that path, because the empirical route runs into an insurmountable obstacle: in states of rest or of uniform rectilinear motion (URM), the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is null, which renders the operational quotient inapplicable and prevents the inertial mass from being defined in those states. Even more seriously, since the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is not a quantity invariant under transformations between reference frames, defining the inertial mass $( \, m_i \, )$ from $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ would turn a supposedly intrinsic property of matter into an observer-dependent magnitude, destroying its status as a scalar constant characteristic of the particle. According to this work, defining <i>a priori</i> the inertial mass as a constant scalar intrinsic to the particle (just as the electric charge and the gravitational mass are defined) is the only way to avoid this kinematic chaos and preserve the logical consistency of dynamics.</p>
 
 <p class="top" id="N131"><b>[N131]</b></p>
-
-<h3>Newton's Third Law</h3>
 
 <p>There is a common tendency in classical physics textbooks to present Newton's three laws as a monolithic and indissoluble block, implicitly suggesting that modifying or falsifying the third law would bring about the instantaneous collapse of the entire dynamical edifice. However, a rigorous axiomatic analysis demonstrates that this is epistemologically false.</p>
 
@@ -689,8 +730,6 @@
 
 <p class="top" id="N141"><b>[N141]</b></p>
 
-<h3>Forces of Nature</h3>
-
 <p>As a methodological roadmap, consider a classical universe governed exclusively by two fundamental interactions: gravitation and electrostatics.</p>
 
 <p><b>Exemplary model of a closed set: Gravitation and Electrostatics.</b></p>
@@ -701,7 +740,7 @@
 
 <p>where $G$ is defined <i>a priori</i> as a positive scalar constant intrinsic to the interaction (&nbsp;historically called the <i>universal gravitational constant</i>&nbsp;) whose numerical value must be obtained experimentally $( \, G \approx 6.674 \times 10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2 \, )$; $m_i$ and $m_j$ represent the <b>gravitational masses</b> of the particles, defined <i>a priori</i> as intrinsic scalar parameters proper to each particle whose numerical value must also be obtained experimentally; and $\vec{r}_i$, $\vec{r}_j$ are their instantaneous position vectors with respect to the origin of the reference frame $( \, \vec{r}_i \neq \vec{r}_j \, )$.</p>
 
-<p>Empirical evidence shows that gravitational mass is always strictly positive $( \, m \gt 0 \, )$ —giving rise only to attractions—, that it is an additive quantity (&nbsp;the gravitational mass of a composite system equals the arithmetic sum of the individual gravitational masses of its constituent particles&nbsp;), and that it is universally proportional to inertial mass (&nbsp;weak equivalence principle, which allows both scales to be equated through an appropriate choice of $G$&nbsp;).</p>
+<p>Empirical evidence shows that gravitational mass is always strictly positive $( \, m > 0 \, )$ —giving rise only to attractions—, that it is an additive quantity (&nbsp;the gravitational mass of a composite system equals the arithmetic sum of the individual gravitational masses of its constituent particles&nbsp;), and that it is universally proportional to inertial mass (&nbsp;weak equivalence principle, which allows both scales to be equated through an appropriate choice of $G$&nbsp;).</p>
 
 <p>Likewise, since it depends exclusively on invariant scalars and given that in classical kinematics the relative positions $( \, \vec{r}_i - \vec{r}_j \, )$ are invariant under any change of reference frame, it follows immediately that the vector ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}$ retains its full invariance in every reference frame.</p>
 
@@ -739,20 +778,20 @@
 
 <p class="top" id="N142"><b>[N142]</b></p>
 
-<h3>Forces of Nature</h3>
-
 <p>From a purely logical and computational perspective, the formulation of classical mechanics can be understood as a progressive process of <b>code compression and refactoring</b>. Far from diminishing the merit of the Newtonian architecture, this reading highlights the brilliance of its design: the creation of abstractions capable of synthesizing an immense amount of empirical data into an elegant and executable interface.</p>
 
 <p>To understand why the particular expressions (&nbsp;such as gravitational attraction or the electrostatic force&nbsp;) are <b>model definitions</b> and not fundamental laws independent of motion, it suffices to observe the evolution of the dynamical equation at three levels of abstraction:</p>
 
-<b>1. The raw source code (Fully uncompressed equation)</b>
+<p><b>1. The raw source code (Fully uncompressed equation)</b></p>
+
 <p>At the most elementary and intrinsic level, the empirical reality of a system of $n$ particles knows nothing of abstract groupings. The real equation of motion for an individual particle $i$ is presented in a fully "uncompressed" form, detailing each of the individual reciprocal interactions:</p>
 
 <p>${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{in} \, +$<br><br>${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{in} \, + \, \dots \, +$<br><br>${\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{in} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$</p>
 
 <p>This is the "plain source code": conceptually exact and purely empirical, but operationally intractable. If we tried to compute the motion of the universe at this level, we would need to invoke an explicit line of code for every existing pair of particles.</p>
 
-<b>2. Function creation and modularization (Definitions of the Forces of Nature)</b>
+<p><b>2. Function creation and modularization (Definitions of the Forces of Nature)</b></p>
+
 <p>To avoid massive redundancy, theoretical physics refactors the code by grouping identical behaviors into <b>reusable modules or functions</b>. This is where the so-called "forces of nature" are born. For example, the law of universal gravitation does not constitute an axiom of dynamics in itself, but rather the definition of the body of a mathematical function that encapsulates a specific type of interaction at a distance:</p>
 
 <p class="math-block">$\mathrm{function} \:\: {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}\,(m_i, m_j, {\mathbf{r}}_{ij}) \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij}$</p>
@@ -761,7 +800,8 @@
 
 <p class="math-block">$\sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$</p>
 
-<b>3. Optimization and maximum abstraction (The Net Force)</b>
+<p><b>3. Optimization and maximum abstraction (The Net Force)</b></p>
+
 <p>Finally, the Newtonian framework reaches its highest level of elegance by encapsulating the entire left-hand side of the equation into a single interface variable: the <b>net force</b> $( \, \mathbf{F}_{i} \, )$.</p>
 
 <p class="math-block">$\mathbf{F}_{i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$</p>
@@ -778,7 +818,7 @@
 
 <h2 id="AN">Annexes</h2>
 
-<h3 class="top">Annex I</h3>
+<h3 class="top nop">Annex I</h3>
 
 <h3>Newtonian Mechanics</h3>
 
@@ -836,7 +876,7 @@
 
 <p>Newtonian $\doteq {\mathbf{F}}_i$ (&nbsp;${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames&nbsp;)</p>
 
-<h3 class="top">Annex II</h3>
+<h3 class="top nop">Annex II</h3>
 
 <h3>D'Alembertian Mechanics</h3>
 
@@ -894,7 +934,7 @@
 
 <p>D'Alembertian $\doteq {\mathbf{T}}_i$ (&nbsp;${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames&nbsp;)</p>
 
-<h3 class="top">Annex III</h3>
+<h3 class="top nop">Annex III</h3>
 
 <h3>Lagrangian Mechanics</h3>
 
@@ -908,7 +948,7 @@
 
 <p>In development&nbsp;...<br></p>
 
-<h3 class="top">Annex IV</h3>
+<h3 class="top nop">Annex IV</h3>
 
 <h3>Hamiltonian Mechanics</h3>
 
@@ -952,7 +992,7 @@
 
 <h2 id="AP">Appendices</h2>
 
-<h3 class="top">Appendix I</h3>
+<h3 class="top nop">Appendix I</h3>
 
 <h3>Kinematic Magnitudes</h3>
 
@@ -992,7 +1032,7 @@
 
 </ul>
 
-<h3 class="top" id="AP02">Appendix II</h3>
+<h3 class="top nop" id="AP02">Appendix II</h3>
 
 <h3>D'Alembertian Mechanics</h3>
 
@@ -1002,7 +1042,7 @@
 
 <p>In contemporary scientific literature, there are several paths of development towards this objective, among them:</p>
 
-<p><b>1. Weber-Assis Relational Mechanics:</b> A proposal that deduces the fictitious forces and the ordinary inertial force from a Weber-type gravitational force due to the interaction of the gravitational masses of the Universe, although with deviations with respect to classical Newtonian observational equivalence.</p>
+<p><b>1. Relational Mechanics (Assis):</b> A proposal that deduces the fictitious forces and the ordinary inertial force from a Weber-type gravitational force due to the interaction of the gravitational masses of the Universe, although with deviations with respect to classical Newtonian observational equivalence.</p>
 
 <ul>
 
@@ -1032,7 +1072,7 @@
 
 </ul>
 
-<h3 class="top">Appendix III</h3>
+<h3 class="top nop">Appendix III</h3>
 
 <h3>Lagrangian Mechanics</h3>
 
@@ -1048,9 +1088,13 @@
 
 <p>In development&nbsp;...<br></p>
 
-<h3 class="top">Appendix IV</h3>
+<h3 class="top nop">Appendix IV</h3>
 
 <h3>Hamiltonian Mechanics</h3>
+
+<p>In development&nbsp;...<br></p>
+
+<h3 class="top">General Observations</h3>
 
 <p>In development&nbsp;...</p>
 

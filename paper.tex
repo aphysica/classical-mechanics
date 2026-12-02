@@ -1,0 +1,890 @@
+\documentclass[10pt,fleqn]{article}
+%\documentclass[a4paper,10pt]{article}
+
+%\documentclass[letterpaper,10pt]{article}
+
+%\usepackage[dvips]{geometry}
+%\geometry{papersize={162.0mm,240.0mm}}
+%\geometry{totalwidth=141.0mm,totalheight=204.0mm}
+\usepackage[papersize={162.0mm,240.0mm},totalwidth=141.0mm,totalheight=204.0mm]{geometry}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+%\usepackage[latin1]{inputenc}
+%\usepackage[T1]{fontenc}
+%\usepackage{ae,aecompl}
+%\usepackage{mathptmx}
+%\usepackage{pslatex}
+%\usepackage{lmodern}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amssymb}
+%\usepackage{graphicx}
+%\usepackage{booktabs}
+%\usepackage{siunitx}
+%\usepackage{physics}
+%\usepackage{float}
+%\usepackage{bm}
+
+%\frenchspacing
+
+% Date 1
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true}
+\hypersetup{bookmarksnumbered=true,pdfstartview=FitH,pdfpagemode=UseOutlines}
+%\hypersetup{bookmarksnumbered=true,pdfstartview=FitH,pdfpagemode=UseNone}
+\hypersetup{pdftitle={Classical Mechanics}}
+\hypersetup{pdfauthor={Alejandro A. Torassa}}
+\hypersetup{pdfsubject={A logical, epistemological and ontological analysis of classical mechanics.}}
+\hypersetup{pdfkeywords={physics, classical mechanics, relational mechanics}}
+
+% Date 2
+\newcommand{\myTitleA}{Classical Mechanics}
+\newcommand{\myTitleB}{CLASSICAL MECHANICS}
+\newcommand{\myName}{Alejandro A. Torassa}
+\newcommand{\myLicense}{Creative Commons Attribution 4.0 License}
+\newcommand{\myOrcid}{https://orcid.org/0000-0002-1389-247X}
+\newcommand{\myYear}{2026}
+\newcommand{\myLocal}{Buenos Aires}
+\newcommand{\myCountry}{Argentina}
+\newcommand{\myAbstract}{Abstract: This article presents a logical, epistemological, and ontological analysis of classical mechanics. The first part examines Newton's three laws and the forces of nature (such as gravitational force, electrostatic force, etc.).}
+\newcommand{\myKeywords}{Keywords: Classical mechanics \textperiodcentered{} Philosophy of physics \textperiodcentered{} Newton's laws of motion \textperiodcentered{} Epistemology \textperiodcentered{} Ontology \textperiodcentered{} Forces of nature.}
+
+% Macros de espaciado vertical manual para párrafos
+\newcommand{\vspz}{}
+\newcommand{\vsps}{\medskip}
+\newcommand{\vspt}{}
+\newcommand{\vspl}{}
+\newcommand{\vspa}{\smallskip}
+\newcommand{\vspb}{\medskip}
+\newcommand{\vspc}{\bigskip}
+
+\setlength{\arraycolsep}{1.74pt}
+
+\newcommand{\vet}{\smallskip}
+\newcommand{\vek}{\bigskip \medskip}
+
+%\ccl Attribution 4.0 International License
+%\cct Attribution 4.0 International License
+%\newcommand{\ccl}{${\large{\textcircled{\raisebox{+0.8pt}{{\scriptsize{{\textsf{cc}}}}}}}}$\;}
+%\newcommand{\cct}{${\normalsize{\textcircled{\raisebox{+1.00pt}{{\tiny{{\texttt{cc}}}}}}}}$\;}
+
+\newcommand{\med}{\raise.5ex\hbox{$\scriptstyle 1$}\kern-.15em/\kern-.09em\lower.25ex\hbox{$\scriptstyle 2$}}
+\newcommand{\met}{\raise.5ex\hbox{$\scriptstyle 1$}\kern-.15em/\kern-.09em\lower.25ex\hbox{$\scriptstyle 2$}}
+
+\begin{document}
+
+\enlargethispage{+0.00em}
+
+\addcontentsline{toc}{section}{\myTitleA}
+
+\begin{center}
+
+{\LARGE \myTitleB}
+
+\vek
+
+{\large \myName}
+
+\vek
+
+\small
+
+\myLicense
+
+\vet
+
+\href{\myOrcid}{\scriptsize{ORCID}} \S \ (\myYear) \myLocal
+
+\vet
+
+\myCountry
+
+\bigskip \bigskip
+
+\parbox{127.00mm}{\myAbstract\vspace{+0.45em}\\{\footnotesize \myKeywords}}
+
+\bigskip
+
+\parbox{127.00mm}{
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+\vsps \par \noindent \textit{02/12/2026 \textperiodcentered{} (~v1.0.5~) \textperiodcentered{} What's new : Part I, Annexes, and Appendices.}
+
+\vsps \par \noindent \textit{Article under constant revision and evolution, with no set completion date yet.}
+
+\vsps \par \noindent \textit{Comments and Suggestions: \href{https://aphysica.github.io/torassa/abs/200}{Contact} (~Thank you!~) \textperiodcentered{} Doi: \href{https://doi.org/rwb6}{https://doi.org/rwb6}}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+}
+
+\end{center}
+
+\normalsize
+
+\vspace{-1.20em}
+
+{\centering\subsection*{Introduction}}\addcontentsline{toc}{subsection}{Introduction}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent Classical mechanics is divided according to its mathematical formalism into: Newtonian mechanics (also called vectorial mechanics), d'alembertian mechanics (also called relational mechanics), Lagrangian mechanics and Hamiltonian mechanics (all these models are observationally equivalent to each other). This article presents a logical, epistemological and ontological analysis of Newtonian mechanics in particular and of theoretical physics in general (mainly, this article presents a logical, epistemological and ontological analysis of Newtonian particle dynamics for inertial and non-inertial reference frames).
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PART I}}\addcontentsline{toc}{subsection}{PART I}
+
+\vspace{+1.20em}
+
+\hypertarget{T01}{}{\centering\subsection*{Newton's First Law}}\addcontentsline{toc}{subsection}{Newton's First Law}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Every particle remains in its state of rest or of uniform rectilinear motion if no force acts on the particle.}
+
+\vsps \par \noindent I always considered this law as redundant and unnecessary because I always considered that Newton's first law was deduced from Newton's second law.~\hyperlink{N111}{[N111]}
+
+\vsps \par \noindent However, after reading an article by the Argentine physicist Hugo Alberto Fernández \hyperlink{R02}{[R02]} I reflected on his comments regarding Newton's first law and I reached the conclusion that Newton's first law was neither redundant nor unnecessary (even beyond its great historical importance).
+
+\vsps \par \noindent Newton's second law is a logical proposition of the type: "If A happens then B happens" (also called a conditional proposition) \hyperlink{R03}{[R03]}. Where A is that a net force acts on a particle (whether this net force is balanced or not) and B is the acceleration of the particle. Therefore, Newton's second law only establishes what happens with the state of motion of a particle when forces act on the particle (whether these forces are balanced or not), but Newton's second law does not establish what type of motion any particle must have when no force acts on it. Therefore, following logic once again: "If A does not happen then B may happen or may not happen". That is, according to Newton's second law and logic, if no force acts on any particle then the particle can be in a state of rest, of uniform rectilinear motion or of acceleration. And best of all, whatever the state in which the particle finds itself (in the total absence of forces on it), none of these three states would refute Newton's second law \hyperlink{R04}{[R04]} because Newton's second law deals only with when forces act on any particle (whether these forces are balanced or not) and not when no force acts on the particle.
+
+\vsps \par \noindent And it is precisely here that Newton's first law comes to the rescue, ceasing to be a redundant and unnecessary law, since Newton's first law does establish what happens with any particle when no force acts on it.
+
+\vsps \par \noindent However, the matter with Newton's first law is not yet over, because in our Universe there is not a single particle on which no force acts; forces (gravitational, electric, etc.) always act on a particle, however small they may be, which makes it impossible to find experimentally a particle on which no force acts. Even though many physicists, even Einstein himself \hyperlink{R06}{[R06]}, use Newton's first law mainly to be able to define experimentally an inertial reference frame, stating that if a particle is moved infinitely away from the other particles then no force will act on this particle and, therefore, every reference frame in which this particle is at rest or in uniform rectilinear motion will be an inertial reference frame. However, the truth is otherwise: according to Newton's law of universal gravitation, no matter how far a particle is moved away from the other particles, gravitational forces will act on this particle, even if it were necessary to observe them with an electron microscope (so to speak), gravitational forces will always act on the particle. But it is being clarified that the particle is moved infinitely away from the other particles; agreed, but in order to determine its state of motion the observer needs rulers and clocks, as Einstein has well clarified \hyperlink{R07}{[R07]}. Therefore, those rulers and those clocks that will experimentally determine the state of motion of the test particle will also exert gravitational forces on the test particle (however small they may be) and that will also make it impossible to state that experimentally no force acts on the test particle.
+
+\vsps \par \noindent Therefore, Newton's first law as stated in this article can only be corroborated or refuted in a Universe where it is possible to find particles on which no force acts on them. Consequently, Newton's first law stated above must be reformulated so that it can be corroborated or refuted in a Universe (ours) where it is not possible to find particles on which no force acts on them. In order not to lengthen and further complicate this problem, Newton's first law will be stated below so that it can be corroborated or refuted in both types of Universe.
+
+\vsps \par \noindent \textit{Every particle remains in its state of rest or of uniform rectilinear motion if no force acts on the particle or if the forces acting on the particle are balanced.}
+
+\vsps \par \noindent But let us return to the initial topic of the article, because as Newton's first law is now stated then it can be stated that in our Universe Newton's first law is deduced from Newton's second law, since if the forces acting on a particle are balanced then the net force is equal to zero and, therefore, the acceleration of the particle is also equal to zero, which means that the particle is in a state of rest or of uniform rectilinear motion.
+
+\vsps \par \noindent This which seems to be a flaw of Newtonian dynamics can be something good, because now it is possible to unify Newton's first law with Newton's second law (that is, to include Newton's first law in Newton's second law). Then, so that Newton's second law can be corroborated or refuted in a type of Universe in which it is possible to find particles on which no force acts, it would only be necessary to make the following clarification: in Newton's second law, if no force whatsoever acts on a particle then this must be interpreted as if a net force equal to zero were acting on the particle.
+
+\vspace{+1.20em}
+
+\hypertarget{T02}{}{\centering\subsection*{Newton's Second Law}}\addcontentsline{toc}{subsection}{Newton's Second Law}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$}
+
+\vsps \par \noindent In the first place, it is clarified that if no force whatsoever acts on the particle $i$, then this must be interpreted as if a net force equal to zero ${\mathbf{F}}_i$ were acting on the particle $i$ (as has been proposed in the previous section, and thus, from a logical point of view, Newton's first law is included in Newton's second law).
+
+\vsps \par \noindent In the second place, it is also clarified that the net force of the real forces ${\mathbf{F}}_i$ is in bold and that the ordinary acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ is not in bold (but with vector arrow), because in Newtonian dynamics every real force is invariant under transformations between inertial and non-inertial reference frames, whereas every ordinary acceleration is not invariant under transformations between inertial and non-inertial reference frames (this will be explained in more detail in a forthcoming section).
+
+\vsps \par \noindent In the third place, the theory establishes by definition that the inertial mass of a particle is a scalar that acts as a characteristic constant of the particle itself. It is essential to clarify that this constancy is postulated as a structural definition of the model and not as a principle derived from experience; the theory itself neither predicts nor calculates what numerical value this mass must have, so its quantification remains entirely in the hands of experimental research.~\hyperlink{N121}{[N121]}
+
+\vsps \par \noindent From there on, it is experience that provides us with the fundamental facts about this parameter:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item It shows that inertial mass is always strictly positive (the existence of negative masses would not logically refute the second law, but a mass equal to zero would introduce an insurmountable singularity in the operative interpretation of the equation).
+
+  \vspl \item It confirms that the value of the inertial mass depends on each particular particle (although logically the theory would admit that all particles possess an identical value without thereby ceasing to be consistent).
+
+  \vspl \item It verifies that inertial mass is an additive magnitude; that is, that the inertial mass of a system composed of several particles equals the arithmetic sum of the individual inertial masses of each of its constituent parts (it should be noted that this property of strict additivity is exclusive to classical mechanics, since in advanced theoretical frameworks such as the special theory of relativity it ceases to hold rigorously).
+
+  \vspl \item It also verifies that inertial mass is a magnitude invariant under transformations between reference frames, both inertial and non-inertial.
+
+\end{itemize}
+
+\vsps \par \noindent If we did not fix the inertial mass as constant by theoretical definition, then in the face of any anomaly in the acceleration we could invent that "the inertial mass changed at that instant" in order to save the equation $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$. By defining the inertial mass as a constant and intrinsic property of the particle, the equation is exposed to real empirical verification \hyperlink{R04}{[R04]}.
+
+\vsps \par \noindent In the fourth place, it is imperative to point out a recurrent logical tension in the traditional formulation of mechanics: Newton's laws permanently invoke the concept of force, but classical theory offers no formal and independent definition for the magnitude force (resorting to the dynamometer being a mere operative measuring tool and one already methodologically insufficient for a conceptual foundation).
+
+\vsps \par \noindent In the face of this void, it is common for various texts to define Newton's second law directly as the equation that defines force. However, from an epistemological point of view and from formal logic, this is untenable: a proposition cannot be simultaneously a tautological definition and a refutable empirical law.
+
+\vsps \par \noindent If Newton's second law is reduced to an operative definition of force, the equation immediately loses its character as a physical principle testable against experience. For Newton's second law to retain its scientific and empirical status, the net force must be conceived \textit{a priori} as the resultant of real interactions (such as the gravitational, the electrostatic, etc.), leaving Newton's second law as the strictly empirical bridge that links said real interactions with the observed acceleration.
+
+\vsps \par \noindent In synthesis, the epistemological foundation of Newton's second law rests on three conceptual pillars:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{The Net Force $( \, {\mathbf{F}}_i \, )$:} It is conceived \textit{a priori} as the resultant of real interactions (which will be detailed in a later section), thereby avoiding turning Newton's second law into a mere tautological definition.
+
+  \vspl \item \textbf{The Inertial Mass $( \, m_i \, )$:} It is theoretically postulated as a constant scalar magnitude intrinsic to the particle. This choice grants elegance and conceptual rigidity to the model, proving indispensable for the relation $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ to maintain its status as a falsifiable physical principle testable against experience.
+
+  \vspl \item \textbf{The Causal Structure $( \, {\mathbf{F}}_i \to m_i \to {\vec{a}}_{\hspace{+0.045em}i} \, )$:} The functional relation is not a mere symmetric mathematical equality, but a dynamic model where the \textbf{Force} acts as the \textit{cause}, the \textbf{Inertial Mass} as the particle's intrinsic \textit{resistance} to changing its state of motion, and the \textbf{Acceleration} as the resulting observable \textit{effect}.
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{T03}{}{\centering\subsection*{Newton's Third Law}}\addcontentsline{toc}{subsection}{Newton's Third Law}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$}
+
+\vsps \par \noindent Unlike Newton's second law, the third law is not formulated in terms of the net force acting on a particle, but in terms of \textbf{individual and reciprocal interaction forces} between pairs of particles.
+
+\vsps \par \noindent When analyzing the formal structure of this law, four central epistemological aspects stand out:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{Identity of the interaction:} Although the law does not state it explicitly, it is understood that the pair of action and reaction forces belongs to exactly the same type of physical interaction. For example, if particle $i$ exerts a gravitational force on $j$, the reaction of $j$ on $i$ is also of gravitational origin and not of any other type.
+
+  \vspl \item \textbf{Weak symmetry:} In its general statement (\textit{weak version}), the law only satisfies the opposite vector equality $( \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$, which is a necessary and sufficient condition for deducing the theorem of \textbf{conservation of linear momentum} of the isolated system.
+
+  \vspl \item \textbf{Strong symmetry:} However, to deduce the \textbf{conservation of angular momentum}, the law must hold in its \textit{strong version}; that is, both forces must also act along the same straight line that geometrically joins the two particles $( \, \vec{r}_{j} \times {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, \vec{r}_{i} \times {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$.
+
+  \vspl \item \textbf{Instantaneity of the interaction:} The classical formulation implicitly assumes that the effect of the force propagates instantaneously through space (action at a distance), so that the pair of reciprocal forces operates simultaneously without any time delay.
+
+\end{itemize}
+
+\vsps \par \noindent On the other hand, it should be noted that Newton's third law does not constitute a law about the kinematics of particles, but rather establishes a \textbf{structural feature inherent to real interactions} in classical mechanics. Therefore, in the same way that the first law was logically absorbed by the second, it is to be expected that when the forces of nature are formulated rigorously (which will be addressed in the next section), the third law will cease to be an independent axiom and will be absorbed as a consequence derived from the very structure of each interaction.
+
+\vsps \par \noindent Finally, it is essential to understand that the eventual invalidity or violation of Newton's third law does not compromise the validity of the second law in any way (nor, by extension, that of the first). Despite the traditional belief that presents the three laws as a monolithic and indissoluble block, the dynamics of a particle operates in a fully consistent manner through $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$, even when the principles of action and reaction (in their weak and strong versions) cease to hold universally.~\hyperlink{N131}{[N131]}
+
+\vspace{+1.20em}
+
+\hypertarget{T04}{}{\centering\subsection*{Forces of Nature}}\addcontentsline{toc}{subsection}{Forces of Nature}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In the usual didactic development of physics, expressions such as Newton's universal law of gravitation or Coulomb's law are typically qualified as "empirical laws discovered experimentally". However, under rigorous epistemological analysis, \textbf{such formulations do not operate as inductive empirical laws, but as constitutive definitions of the physical model}.
+
+\vsps \par \noindent Indeed, for an expression such as $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} = -\,G \, \frac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij} \, )$ to be experimentally corroborated as an independent empirical law, it would be necessary to measure both sides of the equality autonomously: on the one hand, the parameters and variables of the right-hand side (~gravitational masses, positions, and the gravitational constant~) and, on the other, the value of the individual interaction force $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \, )$ on the left-hand side. However, individual interaction forces —and even the net force itself— are not directly observable or measurable apart from dynamics; consequently, that expression does not constitute an empirically testable statement on its own, but rather the \textbf{constitutive definition} of the gravitational force term $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,\doteq\, -\,G \, \frac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij} \, )$.
+
+\vsps \par \noindent Consequently, in order to contrast dynamics with reality, the theory requires establishing a \textbf{closed and explicit set of interaction definitions}, where each specific force $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \,\doteq\, \dots \, )$ acting on a particle $i$ (~exerted by another particle $j$~) is defined in terms of intrinsic parameters of the particles (~such as gravitational masses or electric charges~) and kinematic variables (~such as relative positions~).~\hyperlink{N141}{[N141]}
+
+\vsps \par \noindent From this set of interactions, the \textbf{net force} $( \, {\mathbf{F}}_{\hspace{+0.045em}i} \, )$ acting on a particle $i$ is formally defined as the vector sum of those interactions:
+
+\vsps \par \noindent ${\mathbf{F}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$
+
+\vsps \par \noindent The \textit{closed} character of this definition performs a vital epistemological function: it prevents the theory from introducing improvised "\textit{ad hoc} forces" to justify unexpected experimental deviations, thereby ensuring that Newton's second law $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ operates as a genuinely falsifiable empirical principle. If the observed acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ differs from that predicted by the closed set of interactions, it is the entire model that is exposed to experimental refutation.
+
+\vsps \par \noindent In summary, these definitions operate essentially as a \textbf{conceptual bridge}: they connect the metric and geometric parameters of the interactions with the product $( \, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$. In this way, what experience truly tests globally is Newton's second law in its developed and approximated version (~discarding the billions of terms whose interactions are practically zero~).~\hyperlink{N142}{[N142]}
+
+\vsps \par \noindent Likewise, with regard to mutual interaction, this structure reveals why \textbf{Newton's third law is not an independent axiom, but a consequence deducible from each interaction definition}. By explicitly formulating each pairwise force function $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, )$, it is the very mathematical structure of that definition that determines whether the interaction satisfies the action–reaction principle in its weak version $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{j\hspace{+0.090em}i} \,=\, -\,{\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i\hspace{-0.030em}j} \, )$, in its strong version (~if it also points along the line joining the two particles~), or not at all.
+
+\vsps \par \noindent Finally, this epistemological conception clarifies how the theory behaves in the face of empirical refutation. By upholding a closed set of interaction definitions, any systematic discrepancy between the predicted and the observed acceleration forces a strict bifurcation: either the set is formally extended by incorporating a new properly coupled constitutive interaction, or it is acknowledged that the structural limits of validity of the paradigm itself have been reached, giving way to deeper theoretical frameworks.
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PART II}}\addcontentsline{toc}{subsection}{PART II}
+
+\vspace{+1.20em}
+
+\hypertarget{T05}{}{\centering\subsection*{Equation of Motion}}\addcontentsline{toc}{subsection}{Equation of Motion}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$}
+
+\vsps \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T06}{}{\centering\subsection*{Theoretical Issue}}\addcontentsline{toc}{subsection}{Theoretical Issue}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T07}{}{\centering\subsection*{Theoretical Solution 1}}\addcontentsline{toc}{subsection}{Theoretical Solution 1}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T08}{}{\centering\subsection*{Theoretical Solution 2}}\addcontentsline{toc}{subsection}{Theoretical Solution 2}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PART III}}\addcontentsline{toc}{subsection}{PART III}
+
+\vspace{+1.20em}
+
+\hypertarget{T09}{}{\centering\subsection*{Linear Momentum}}\addcontentsline{toc}{subsection}{Linear Momentum}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T10}{}{\centering\subsection*{Angular Momentum}}\addcontentsline{toc}{subsection}{Angular Momentum}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T11}{}{\centering\subsection*{Work and Energy}}\addcontentsline{toc}{subsection}{Work and Energy}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{T12}{}{\centering\subsection*{Conservation Laws}}\addcontentsline{toc}{subsection}{Conservation Laws}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PART IV}}\addcontentsline{toc}{subsection}{PART IV}
+
+\vspace{+1.20em}
+
+\hypertarget{O0}{}{\centering\subsection*{General Observations}}\addcontentsline{toc}{subsection}{General Observations}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\vspace{+1.20em}
+
+\hypertarget{B0}{}{\centering\subsection*{References and Bibliography}}\addcontentsline{toc}{subsection}{References and Bibliography}
+
+\vspace{+1.20em}
+
+\hypertarget{R01}{}\vspz \par \noindent [R01] I. Newton, Mathematical Principles of Natural Philosophy, (1687).
+
+\hypertarget{R02}{}\vsps \par \noindent [R02] H. Fernández, Special Relativity Course, (2016).
+
+\hypertarget{R03}{}\vsps \par \noindent [R03] I. Copi, Introduction to Logic, (2011).
+
+\hypertarget{R04}{}\vsps \par \noindent [R04] K. Popper, The Logic of Scientific Discovery, (1934).
+
+\vsps \par \noindent [R05] T. Kuhn, The Structure of Scientific Revolutions, (1962).
+
+\hypertarget{R06}{}\vsps \par \noindent [R06] A. Einstein, On the Special and General Theory of Relativity, (1916).
+
+\hypertarget{R07}{}\vsps \par \noindent [R07] A. Einstein, On the Electrodynamics of Moving Bodies, (1905).
+
+\hypertarget{R08}{}\vsps \par \noindent [R08] E. Mach, The Science of Mechanics, (1883).
+
+\vsps \par \noindent [R09] H. Goldstein, Classical Mechanics, (1950).
+
+\vsps \par \noindent [R10] A. French, Newtonian Mechanics, (1971).
+
+\vsps \par \noindent [R11] J. Taylor, Classical Mechanics, (2005).
+
+\hypertarget{R12}{}\vsps \par \noindent [R12] A. Assis, Relational Mechanics (~Mach-Weber~), (1999).~\href{https://www.ifi.unicamp.br/~assis/Relational-Mechanics-Mach-Weber.pdf}{[~PDF~]}~(~6~MB~)
+
+\vsps \par \noindent [R13] A. Tobla, Linear, Radial \& Scalar Magnitudes, (2015).~\href{https://atorassa.github.io/physics-authors/tobla/english/pdf/01.pdf}{[~PDF~]}
+
+\hypertarget{R14}{}\vsps \par \noindent [R14] A. Tobla, On Relational Mechanics, (2024).~\href{https://atorassa.github.io/physics-authors/tobla/english/pdf/05.pdf}{[~PDF~]}
+
+\hypertarget{R15}{}\vsps \par \noindent [R15] A. Tobla, A Reformulation of Classical Mechanics (~I~\&~II~), (2024).~\href{https://atorassa.github.io/physics-authors/tobla/english/pdf/02.pdf}{[~PDF~]}
+
+\hypertarget{R16}{}\vsps \par \noindent [R16] A. Tobla, A Reformulation of Classical Mechanics (~III~\&~IV~), (2024).~\href{https://atorassa.github.io/physics-authors/tobla/english/pdf/03.pdf}{[~PDF~]}
+
+\hypertarget{R17}{}\vsps \par \noindent [R17] A. Torassa, On Classical Mechanics, (1996).~\href{https://atorassa.github.io/physics-authors/torassa/english/pdf/01.pdf}{[~PDF~]}
+
+\vsps \par \noindent [R18] A. Torassa, General Equation of Motion, (2013).~\href{https://atorassa.github.io/physics-authors/torassa/english/pdf/22.pdf}{[~PDF~]}
+
+\vsps \par \noindent [R19] A. Torassa, A Reformulation of Classical Mechanics, (2014).~\href{https://atorassa.github.io/physics-authors/torassa/english/pdf/45.pdf}{[~PDF~]}
+
+\hypertarget{R20}{}\vsps \par \noindent [R20] A. Torassa, On Fields, Gravitational Mass and Inertial Mass, (2025).~\href{https://aphysica.github.io/torassa/pdf/204v1es.pdf}{[~PDF~]}
+
+\hypertarget{R21}{}\vsps \par \noindent [R21] A. Torassa, Classical Mechanics (~General Definitions~), (2011).~\href{https://atorassa.github.io/physics-authors/torassa/english/pdf/18.pdf}{[~PDF~]}
+
+\hypertarget{R22}{}\vsps \par \noindent [R22] A. Blato, The Principle of Least Action, (2015).~\href{https://atorassa.github.io/physics-authors/blato/english/pdf/02.pdf}{[~PDF~]}
+
+\hypertarget{R23}{}\vsps \par \noindent [R23] A. Kinetic, Scalar Magnitudes, (2025).~\href{https://akinetic.github.io/scalar-magnitudes/paper.pdf}{[~PDF~]}
+
+\hypertarget{R24}{}\vsps \par \noindent [R24] A. Kinetic, Relational Magnitudes, (2025).~\href{https://akinetic.github.io/relational-magnitudes/paper.pdf}{[~PDF~]}
+
+\vsps \par \noindent [B01] J. Kepler, New Astronomy, (1609).
+
+\vsps \par \noindent [B02] G. Galilei, Two New Sciences, (1638).
+
+\vsps \par \noindent [B03] J. D'Alembert, Treatise on Dynamics, (1743).
+
+\vsps \par \noindent [B04] J. Lagrange, Analytical Mechanics, (1788).
+
+\vsps \par \noindent [B05] W. Hamilton, On a General Method in Dynamics, (1834).
+
+\vsps \par \noindent [B06] M. Ostrogradsky, Ostrogradsky's Theorem, (1850).
+
+\vsps \par \noindent [B07] R. Descartes, Discourse on the Method, (1637).
+
+\vsps \par \noindent [B08] D. Hume, A Treatise of Human Nature, (1739).
+
+\vsps \par \noindent [B09] I. Kant, Critique of Pure Reason, (1781).
+
+\vsps \par \noindent [B10] G. Hegel, Phenomenology of Spirit, (1807).
+
+\vsps \par \noindent [B11] L. Wittgenstein, Tractatus Logico-Philosophicus, (1921).
+
+\vsps \par \noindent [B12] A. Carpio, Principles of Philosophy, (1974).
+
+\vspace{+1.20em}
+
+\hypertarget{N0}{}{\centering\subsection*{Notes and Clarifications}}\addcontentsline{toc}{subsection}{Notes and Clarifications}
+
+\vspace{+1.20em}
+
+\hypertarget{N111}{}\vspz \par \noindent \textbf{[N111]}
+
+\vsps \par \noindent Newton's first law (~and above all Galileo Galilei's, of course~) has an enormous historical importance since it establishes, contrary to what Aristotle's philosophy postulated, that a particle, in order to continue in its state of uniform rectilinear motion, does not need any external agent. Therefore, this law completely changed the way of conceiving the Universe. But more than 300 years have passed since Newton's publication \hyperlink{R01}{[R01]} and this article is a contemporary analysis. Moreover, Newton's first law was not postulated as it is postulated in this article, since this article does not intend to be a detailed historical description of classical mechanics but rather a theoretical-philosophical analysis of classical mechanics.
+
+\hypertarget{N121}{}\vsps \par \noindent \textbf{[N121]}
+
+\vsps \par \noindent There exists an alternative epistemological approach (~historically associated with Mach-type views \hyperlink{R08}{[R08]}~) in which inertial mass is not defined \textit{a priori} by the theory, but is empirically deduced upon experimentally verifying that the quotient between the net force and the acceleration obtained on the same particle turns out to be a constant value $( \, \|{{\mathbf{F}}_i}\| \hspace{+0.060em} / \|{\vec{a}}_{\hspace{+0.045em}i}\| \,=\, k_{\hspace{+0.045em}i} \, )$, then defining that experimental constant as the inertial mass $( \, m_i \doteq k_{\hspace{+0.045em}i} \, )$. However, this work does not adopt that path, because the empirical route runs into an insurmountable obstacle: in states of rest or of uniform rectilinear motion (URM), the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is null, which renders the operational quotient inapplicable and prevents the inertial mass from being defined in those states. Even more seriously, since the acceleration $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ is not a quantity invariant under transformations between reference frames, defining the inertial mass $( \, m_i \, )$ from $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ would turn a supposedly intrinsic property of matter into an observer-dependent magnitude, destroying its status as a scalar constant characteristic of the particle. According to this work, defining \textit{a priori} the inertial mass as a constant scalar intrinsic to the particle (just as the electric charge and the gravitational mass are defined) is the only way to avoid this kinematic chaos and preserve the logical consistency of dynamics.
+
+\hypertarget{N131}{}\vsps \par \noindent \textbf{[N131]}
+
+\vsps \par \noindent There is a common tendency in classical physics textbooks to present Newton's three laws as a monolithic and indissoluble block, implicitly suggesting that modifying or falsifying the third law would bring about the instantaneous collapse of the entire dynamical edifice. However, a rigorous axiomatic analysis demonstrates that this is epistemologically false.
+
+\vsps \par \noindent Drawing a parallel with the history of geometry, the situation of the third law bears a striking resemblance to \textbf{Euclid's fifth postulate} (the parallel postulate). For centuries, geometers attempted to prove that the parallel postulate was an inevitable theorem derived from the first four postulates, believing that denying it was logically impossible. Only when mathematics dared to dispense with it and modify it did non-Euclidean geometries emerge (such as those of Riemann or Lobachevski), revealing that space possessed a geometric structure far richer and more general than was believed.
+
+\vsps \par \noindent An identical situation occurs in classical dynamics:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{The second law does not require the third for its validity:} The fundamental equation of motion $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ and the definition of inertial mass operate at the level of the individual particle in its relation to the net force. It is perfectly conceivable, from a logical and formal standpoint, to develop a consistent dynamics in which particles strictly satisfy the proportionality between net force and acceleration, \textbf{even when the principle of action and reaction $( \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$ does not hold universally}.
+
+  \vspl \item \textbf{What breaks is not the dynamics, but the balance of internal forces:} If in a system of particles the third law ceases to hold (~that is, if ${\mathbf{F}_{j\hspace{+0.090em}i}} \neq - \, {\mathbf{F}_{i\hspace{-0.030em}j}}$~), the immediate consequence is not the invalidity of the second law, but rather that the internal forces no longer cancel each other out. This alters the \textbf{purely mechanical conservation of linear momentum}, causing the system to change its global motion even when it is isolated from visible external influences.
+
+  \vspl \item \textbf{Opening toward alternative dynamics and field theory:} Recognizing this axiomatic independence makes it possible to conceive and formalize \textit{alternative dynamics} in which the interaction symmetry is broken without compromising the deterministic character of motion \hyperlink{R16}{[R16]}. This is precisely what happens when studying more complex interactions —such as pre-relativistic electromagnetism or systems where forces depend on velocities and time delays—, where the third law in its strict action-at-a-distance formulation ceases to hold. The "remainder" of momentum that appears not to be conserved among the particles does not invalidate Newtonian mechanics; rather, it evidences that the system is interacting with an underlying physical structure: the field.
+
+\end{itemize}
+
+\vsps \par \noindent Therefore, Newton's third law is not a foundational dogma of dynamics nor a logical requirement for the validity of the second law, but a \textbf{particular symmetry condition} —typical of static central forces— that acts as a bridge and historical hinge toward field physics. Understanding this formal freedom liberates classical mechanics from its dogmatic rigidity and restores it to its true category: a representative and deductive model of nature, flexible and open to generalizations.
+
+\hypertarget{N141}{}\vsps \par \noindent \textbf{[N141]}
+
+\vsps \par \noindent As a methodological roadmap, consider a classical universe governed exclusively by two fundamental interactions: gravitation and electrostatics.
+
+\vsps \par \noindent \textbf{Exemplary model of a closed set: Gravitation and Electrostatics.}
+
+\vsps \par \noindent \textbf{1. Gravitational interaction:} The gravitational force $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \, )$ exerted on a particle $i$ by another particle $j$ is established through the following constitutive definition:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent where $G$ is defined \textit{a priori} as a positive scalar constant intrinsic to the interaction (~historically called the \textit{universal gravitational constant}~) whose numerical value must be obtained experimentally $( \, G \approx 6.674 \times 10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2 \, )$; $m_i$ and $m_j$ represent the \textbf{gravitational masses} of the particles, defined \textit{a priori} as intrinsic scalar parameters proper to each particle whose numerical value must also be obtained experimentally; and $\vec{r}_i$, $\vec{r}_j$ are their instantaneous position vectors with respect to the origin of the reference frame $( \, \vec{r}_i \neq \vec{r}_j \, )$.
+
+\vsps \par \noindent Empirical evidence shows that gravitational mass is always strictly positive $( \, m > 0 \, )$ —giving rise only to attractions—, that it is an additive quantity (~the gravitational mass of a composite system equals the arithmetic sum of the individual gravitational masses of its constituent particles~), and that it is universally proportional to inertial mass (~weak equivalence principle, which allows both scales to be equated through an appropriate choice of $G$~).
+
+\vsps \par \noindent Likewise, since it depends exclusively on invariant scalars and given that in classical kinematics the relative positions $( \, \vec{r}_i - \vec{r}_j \, )$ are invariant under any change of reference frame, it follows immediately that the vector ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}$ retains its full invariance in every reference frame.
+
+\vsps \par \noindent On the other hand, upon interchanging the indices $i \leftrightarrow j$, the algebraic structure of the definition directly yields ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{j\hspace{+0.090em}i} = - \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i\hspace{-0.030em}j}$ along the line joining the two particles, thereby satisfying Newton's third law in its \textbf{strong version} (~and, a fortiori, in its weak version~).
+
+\vsps \par \noindent Finally, the net gravitational force $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} \, )$ acting on particle $i$ is defined by:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,=\, -\,G \, \sum_{j \neq i} \dfrac{m_i \, m_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent where ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i}$ results from summing the contributions of all other particles $j$ of the system on particle $i$.
+
+\vsps \par \noindent \textbf{2. Electrostatic interaction:} The electrostatic force $( \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \, )$ exerted on a particle $i$ by another particle $j$ is established through the following constitutive definition:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \,\doteq\, k_e \, \dfrac{q_i \, q_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent where $k_e$ is defined \textit{a priori} as a positive scalar constant intrinsic to the interaction (~historically called the \textit{Coulomb constant}~) whose numerical value must be obtained experimentally $( \, k_e \approx 8.987 \times 10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2 \, )$; $q_i$ and $q_j$ represent the \textbf{electric charges} of the particles, defined \textit{a priori} as intrinsic scalar parameters proper to each particle whose numerical value must also be obtained experimentally; and $\vec{r}_i$, $\vec{r}_j$ are their instantaneous position vectors with respect to the origin of the reference frame $( \, \vec{r}_i \neq \vec{r}_j \, )$.
+
+\vsps \par \noindent Empirical evidence shows that electric charge can be positive, negative, or zero $( \, q \in \mathbb{R} \, )$, giving rise both to repulsions and to attractions (~or to the absence of electrostatic interaction when either charge is neutral~), and that it is an additive quantity (~the electric charge of a composite system equals the algebraic sum of the individual charges of its constituent particles~).
+
+\vsps \par \noindent Likewise, since it depends exclusively on invariant scalars and given that in classical kinematics the relative positions $( \, \vec{r}_i - \vec{r}_j \, )$ are invariant under any change of reference frame, it follows immediately that the vector ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij}$ retains its full invariance in every reference frame.
+
+\vsps \par \noindent On the other hand, upon interchanging the indices $i \leftrightarrow j$, the algebraic structure of the definition directly yields ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{j\hspace{+0.090em}i} = - \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i\hspace{-0.030em}j}$ along the line joining the two particles, thereby satisfying Newton's third law in its \textbf{strong version} (~and, a fortiori, in its weak version~).
+
+\vsps \par \noindent Finally, the net electrostatic force $( \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i} \, )$ acting on particle $i$ is defined by:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \,=\, k_e \, \sum_{j \neq i} \dfrac{q_i \, q_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent where ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i}$ results from summing the contributions of all other particles $j$ of the system on particle $i$.
+
+\vsps \par \noindent \textbf{3. Closure of the set and total net force:} Under this closed and explicit set of two constitutive definitions, the net force $( \, {\mathbf{F}}_{\hspace{+0.045em}i} \, )$ acting on any particle $i$ of the model is uniquely determined by:
+
+\vsps \par \noindent ${\mathbf{F}}_{\hspace{+0.045em}i} \,\doteq\, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent In this way, the dynamical equation $( \, {\mathbf{F}}_{\hspace{+0.045em}i} = m_i \, \vec{a}_{\hspace{+0.045em}i} \, )$ acquires full empirical and falsifiable content, with no room for improvised terms.
+
+\hypertarget{N142}{}\vsps \par \noindent \textbf{[N142]}
+
+\vsps \par \noindent From a purely logical and computational perspective, the formulation of classical mechanics can be understood as a progressive process of \textbf{code compression and refactoring}. Far from diminishing the merit of the Newtonian architecture, this reading highlights the brilliance of its design: the creation of abstractions capable of synthesizing an immense amount of empirical data into an elegant and executable interface.
+
+\vsps \par \noindent To understand why the particular expressions (~such as gravitational attraction or the electrostatic force~) are \textbf{model definitions} and not fundamental laws independent of motion, it suffices to observe the evolution of the dynamical equation at three levels of abstraction:
+
+\vsps \par \noindent \textbf{1. The raw source code (Fully uncompressed equation)}
+
+\vsps \par \noindent At the most elementary and intrinsic level, the empirical reality of a system of $n$ particles knows nothing of abstract groupings. The real equation of motion for an individual particle $i$ is presented in a fully "uncompressed" form, detailing each of the individual reciprocal interactions:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{in} \, +$ \\
+ \\
+${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{in} \, + \, \dots \, +$ \\
+ \\
+${\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{in} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent This is the "plain source code": conceptually exact and purely empirical, but operationally intractable. If we tried to compute the motion of the universe at this level, we would need to invoke an explicit line of code for every existing pair of particles.
+
+\vsps \par \noindent \textbf{2. Function creation and modularization (Definitions of the Forces of Nature)}
+
+\vsps \par \noindent To avoid massive redundancy, theoretical physics refactors the code by grouping identical behaviors into \textbf{reusable modules or functions}. This is where the so-called "forces of nature" are born. For example, the law of universal gravitation does not constitute an axiom of dynamics in itself, but rather the definition of the body of a mathematical function that encapsulates a specific type of interaction at a distance:
+
+\vsps \par \noindent $\mathrm{function} \:\: {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}\,(m_i, m_j, {\mathbf{r}}_{ij}) \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij}$
+
+\vsps \par \noindent By defining and invoking these modules (~gravitational, electrostatic, etc.~), the original code becomes semi-compressed, reducing the summation of individual interactions to a set of forces classified by their physical origin:
+
+\vsps \par \noindent $\sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent \textbf{3. Optimization and maximum abstraction (The Net Force)}
+
+\vsps \par \noindent Finally, the Newtonian framework reaches its highest level of elegance by encapsulating the entire left-hand side of the equation into a single interface variable: the \textbf{net force} $( \, \mathbf{F}_{i} \, )$.
+
+\vsps \par \noindent $\mathbf{F}_{i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$
+
+\vsps \par \noindent Consequently, the equation of motion acquires its celebrated and synthetic form:
+
+\vsps \par \noindent ${\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent Under this epistemological lens, it becomes evident that Newton's second law is the \textbf{kernel or main execution engine}, while the force of gravity and the rest of the interactions are \textbf{input definitions (~inputs~)} created by physicists to feed said engine. Confusing a force definition with a fundamental law of dynamics is equivalent to confusing the body of an auxiliary function with the compiler itself.
+
+\vspace{+1.20em}
+
+\hypertarget{AN}{}{\centering\subsection*{Annexes}}\addcontentsline{toc}{subsection}{Annexes}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Annex I}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Newtonian Mechanics}}\addcontentsline{toc}{subsubsection}{Newtonian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Option 0 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$~] and formulated only for [~The Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Every particle remains in its state of rest or of uniform rectilinear motion if no force acts on the particle.
+
+\vsps \par \noindent 2nd. Law of Motion: Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtonian $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames but ${\vec{a}}_{\hspace{+0.045em}i}$ is only invariant under transformations between inertial frames~)
+
+\vsps \par \noindent \textbf{Option 0 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$~] and formulated only for [~The Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion considering that if no force acts on a particle then the net force acting on the particle is equal to zero and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent Newtonian $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames but ${\vec{a}}_{\hspace{+0.045em}i}$ is only invariant under transformations between inertial frames~)
+
+\vsps \par \noindent \textbf{Option 1 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$ + The Fictitious Forces ${\vec{Q}}$~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Every particle remains in its state of rest or of uniform rectilinear motion if no force acts on the particle.
+
+\vsps \par \noindent 2nd. Law of Motion: Every net force ${\vec{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\vec{F}}_i \doteq {\mathbf{F}}_i + {\vec{Q}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtonian $\doteq {\vec{F}}_i$ (~${\vec{F}}_i$ is not invariant under transformations between inertial and non-inertial frames and ${\vec{a}}_{\hspace{+0.045em}i}$ is not invariant under transformations between inertial and non-inertial frames either~)
+
+\vsps \par \noindent \textbf{Option 1 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$ + The Fictitious Forces ${\vec{Q}}$~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: Every net force ${\vec{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ an acceleration ${\vec{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\vec{F}}_i \doteq {\mathbf{F}}_i + {\vec{Q}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion considering that if no force acts on a particle then the net force acting on the particle is equal to zero and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent Newtonian $\doteq {\vec{F}}_i$ (~${\vec{F}}_i$ is not invariant under transformations between inertial and non-inertial frames and ${\vec{a}}_{\hspace{+0.045em}i}$ is not invariant under transformations between inertial and non-inertial frames either~)
+
+\vsps \par \noindent \textbf{Option 2 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$ + The Relational Magnitudes (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Every particle remains in its state of relational rest or of relational uniform rectilinear motion if no force acts on the particle.
+
+\vsps \par \noindent 2nd. Law of Motion: Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ a relational acceleration ${\mathbf{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtonian $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 2 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$ + The Relational Magnitudes (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: Every net force ${\mathbf{F}}_i$ acting on a particle $i$ of inertial mass $m_i$ produces in the particle $i$ a relational acceleration ${\mathbf{a}}_{\hspace{+0.045em}i}$ according to the following equation: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion considering that if no force acts on a particle then the net force acting on the particle is equal to zero and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent Newtonian $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames~)
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Annex II}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{D'Alembertian Mechanics}}\addcontentsline{toc}{subsubsection}{D'Alembertian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Option 0 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$ + The Ordinary Inertial Force (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] and formulated only for [~The Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Force is a vector magnitude that represents interaction between two or more particles.
+
+\vsps \par \noindent 2nd. Law of Motion: The total force ${\vec{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\vec{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertian $\doteq {\vec{T}}_i$ (~${\vec{T}}_i$ and ${\vec{a}}_{\hspace{+0.045em}i}$ are only invariant under transformations between inertial frames~)
+
+\vsps \par \noindent \textbf{Option 0 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$ + The Ordinary Inertial Force (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] and formulated only for [~The Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: The total force ${\vec{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\vec{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion and The Forces of Nature and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent D'Alembertian $\doteq {\vec{T}}_i$ (~${\vec{T}}_i$ and ${\vec{a}}_{\hspace{+0.045em}i}$ are only invariant under transformations between inertial frames~)
+
+\vsps \par \noindent \textbf{Option 1 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$ + The Fictitious Forces ${\vec{Q}}$ + The Ordinary Inertial Force (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Force is a vector magnitude that represents interaction between two or more particles.
+
+\vsps \par \noindent 2nd. Law of Motion: The total force ${\mathbf{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i + {\vec{Q}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertian $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames but ${\vec{Q}}_i$ and ${\vec{a}}_{\hspace{+0.045em}i}$ are not invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 1 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$ + The Fictitious Forces ${\vec{Q}}$ + The Ordinary Inertial Force (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: The total force ${\mathbf{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i + {\vec{Q}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion and The Forces of Nature and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent D'Alembertian $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames but ${\vec{Q}}_i$ and ${\vec{a}}_{\hspace{+0.045em}i}$ are not invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 2 A:} Integrated by [~The 3 Laws of Motion + The Forces of Nature ${\mathbf{F}}$ + The Relational Inertial Force (~vis insita relationalis~) ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ + The Relational Magnitudes (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent 1st. Law of Motion: Force is a vector magnitude that represents interaction between two or more particles.
+
+\vsps \par \noindent 2nd. Law of Motion: The total force ${\mathbf{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3rd. Law of Motion: If a particle $i$ exerts a force ${\mathbf{F}_{j\hspace{+0.090em}i}}$ on another particle $j$ then the particle $j$ exerts a force $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ equal and in the opposite direction on the particle $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertian $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 2 B:} Integrated by [~The Equation of Motion + The Forces of Nature ${\mathbf{F}}$ + The Relational Inertial Force (~vis insita relationalis~) ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ + The Relational Magnitudes (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent The Equation of Motion: The total force ${\mathbf{T}}_i$ acting on a particle $i$ is always zero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent The Equation of Motion is the 2nd. Law of Motion, the 1st. Law of Motion is deduced from The Equation of Motion and The Forces of Nature and the 3rd. Law of Motion is deduced from The Forces of Nature.
+
+\vsps \par \noindent D'Alembertian $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ is invariant under transformations between inertial and non-inertial frames and ${\mathbf{a}}_{\hspace{+0.045em}i}$ is also invariant under transformations between inertial and non-inertial frames~)
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Annex III}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Lagrangian Mechanics}}\addcontentsline{toc}{subsubsection}{Lagrangian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Option 1 B:} Integrated by [~The Equations of Motion + The Ordinary Energetic Magnitudes~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent Lagrangian $\doteq {\mathit{L}}_{\hspace{+0.045em}i}$ (~${\mathit{L}}_{\hspace{+0.045em}i}$ expressed with the ordinary magnitudes (~${\vec{r}_{\hspace{+0.045em}i}} \,, {\vec{v}_{\hspace{+0.045em}i}}$~) is not invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 2 B:} Integrated by [~The Equations of Motion + The Relational Energetic Magnitudes~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent Lagrangian $\doteq {\mathcal{L}}_{\hspace{+0.045em}i}$ (~${\mathcal{L}}_{\hspace{+0.045em}i}$ expressed with the relational magnitudes (~${\mathbf{r}_{\hspace{+0.045em}i}} \,, {\mathbf{v}_{\hspace{+0.045em}i}}$~) is indeed invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent In development~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Annex IV}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Hamiltonian Mechanics}}\addcontentsline{toc}{subsubsection}{Hamiltonian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Option 1 B:} Integrated by [~The Equations of Motion + The Ordinary Energetic Magnitudes~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent Hamiltonian $\doteq {\mathit{H}}_{\hspace{+0.045em}i}$ (~${\mathit{H}}_{\hspace{+0.045em}i}$ expressed with the ordinary magnitudes (~${\vec{r}_{\hspace{+0.045em}i}} \,, {\vec{v}_{\hspace{+0.045em}i}}$~) is not invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent \textbf{Option 2 B:} Integrated by [~The Equations of Motion + The Relational Energetic Magnitudes~] and formulated for [~The Inertial and Non-Inertial Frames~]
+
+\vsps \par \noindent Hamiltonian $\doteq {\mathcal{H}}_{\hspace{+0.045em}i}$ (~${\mathcal{H}}_{\hspace{+0.045em}i}$ expressed with the relational magnitudes (~${\mathbf{r}_{\hspace{+0.045em}i}} \,, {\mathbf{v}_{\hspace{+0.045em}i}}$~) is indeed invariant under transformations between inertial and non-inertial frames~)
+
+\vsps \par \noindent In development~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{General Observations}}\addcontentsline{toc}{subsubsection}{General Observations}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \begin{itemize}
+
+  \vspt \item Newtonian Mechanics, D'Alembertian Mechanics, Lagrangian Mechanics and Hamiltonian Mechanics are observationally equivalent to each other.
+
+  \vspl \item The D'Alembertian Mechanics presented in Annex II is still an incomplete formulation (~see Appendix II~) \hyperlink{AP02}{[~AP02~]}~.
+
+  \vspl \item The Options with the letter A are formulations under the format of 3 Laws of Motion.
+
+  \vspl \item The Options with the letter B are formulations under the format of Equations of Motion.
+
+  \vspl \item The Options with the number 0 are formulations expressed only for inertial frames.
+
+  \vspl \item The Options with the number 1 are formulations expressed for inertial and non-inertial frames including mathematical terms (~such as: fictitious forces, the ordinary inertial force, etc.~) which are not in general invariant under transformations between inertial and non-inertial frames.
+
+  \vspl \item The Options with the number 2 are formulations expressed for inertial and non-inertial frames including relational magnitudes (~such as: ${\mathbf{r}} , {\mathbf{v}} ,$ etc.~) which are always invariant under transformations between inertial and non-inertial frames.
+
+  \vspl \item The vector magnitudes expressed with vector arrow (~such as: ${\vec{F}} , {\vec{Q}} \hspace{+0.060em}, {\vec{T}} , {\vec{r}} , {\vec{v}} , {\vec{a}} ,$ etc.~) are not invariant under transformations between inertial and non-inertial frames.
+
+  \vspl \item The vector magnitudes expressed in bold (~such as: ${\mathbf{F}} , {\mathbf{T}} , {\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}} ,$ etc.~) are invariant under transformations between inertial and non-inertial frames.
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{AP}{}{\centering\subsection*{Appendices}}\addcontentsline{toc}{subsection}{Appendices}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Appendix I}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Kinematic Magnitudes}}\addcontentsline{toc}{subsubsection}{Kinematic Magnitudes}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{1. The Radial Magnitudes:} The radial magnitudes (~${r} , {\dot{r}} , {\ddot{r}}$~) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Assis ~\hyperlink{R12}{[R12]} ~(~pp. 493–498~)
+
+  \vspl \item In the previous book the radial magnitudes are called relational magnitudes.
+
+  \vspl \item It was the Brazilian physicist André Koch Torres Assis who first used the term "relational". However, in this paper, in order not to create confusion with other relational (vector) magnitudes we will call them radial magnitudes [~which, in fact, are radial (relative) magnitudes~]
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{2. The Scalar Magnitudes:} The scalar magnitudes (~${\tau} , {\dot{\tau}} , {\ddot{\tau}}$~) are scalar magnitudes and are invariant under transformations between inertial and non-inertial frames.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Kinetic ~\hyperlink{R23}{[R23]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]}
+
+  \vspl \item The scalar magnitudes are related to the virial theorem, to new types of energy, to the generalized Lagrangians that depend on higher derivatives such as acceleration (~according to the formalism of Mikhail Ostrogradsky~) etc.
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{3. The Relational Magnitudes:} The relational magnitudes (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~) are vector magnitudes and are invariant under transformations between inertial and non-inertial frames.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Kinetic ~\hyperlink{R24}{[R24]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]}
+
+  \vspl \item In the previous paper the relational magnitudes are called universal magnitudes since the auxiliary frame is the reference frame fixed to the Universe (~also considering this universal frame as an inertial frame~)
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{AP02}{}{\centering\subsubsection*{Appendix II}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{D'Alembertian Mechanics}}\addcontentsline{toc}{subsubsection}{D'Alembertian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent The formulation of D'Alembertian Mechanics presented in Annex II is considered \textit{incomplete} from an ontological perspective. This is because the fictitious forces ${\vec{Q}}$, the ordinary inertial force ${-\, m\hspace{+0.060em}{\vec{a}}}$ and the relational inertial force ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ are formally introduced as kinematic mathematical artifacts and not as the result of a real and known physical interaction of nature.
+
+\vsps \par \noindent A complete d'alembertian formulation aspires to deduce [~the fictitious forces ${\vec{Q}}$ and the ordinary inertial force ${-\, m\hspace{+0.060em}{\vec{a}}}$~] and/or [~the relational inertial force ${-\, m\hspace{+0.060em}{\mathbf{a}}}$~] from the properties of a real field or force.
+
+\vsps \par \noindent In contemporary scientific literature, there are several paths of development towards this objective, among them:
+
+\vsps \par \noindent \textbf{1. Relational Mechanics (Assis):} A proposal that deduces the fictitious forces and the ordinary inertial force from a Weber-type gravitational force due to the interaction of the gravitational masses of the Universe, although with deviations with respect to classical Newtonian observational equivalence.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Assis ~\hyperlink{R12}{[R12]}
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{2. Kinetic Force (Torassa):} A formulation where the term ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ (~the relational inertial force~) emerges directly as the net force of a real constitutive interaction, restoring the dynamic and relational character to the system without losing observational equivalence.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Tobla ~\hyperlink{R14}{[R14]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]} ~(~see Paper II and Appendices~)
+
+  \vspl \item A. Tobla ~\hyperlink{R16}{[R16]} ~(~see Paper IV and Appendices~)
+
+  \vspl \item A. Torassa ~\hyperlink{R17}{[R17]} ~(~see Original Paper 1996~)
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{3. Gravitational Scalar Field Mechanism (Torassa):} A cosmological approach where the acceleration of gravitational mass interacts with a non-zero background scalar field (~supported by the strictly positive nature of gravitational mass in the Universe~). This field acts in a manner analogous to a classical Higgs field, causing the acceleration to appear in the equation of motion identically to how the velocity of a charge appears in the Lorentz force.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Torassa ~\hyperlink{R20}{[R20]}
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Appendix III}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Lagrangian Mechanics}}\addcontentsline{toc}{subsubsection}{Lagrangian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent Is the principle of least action truly an "empirical wonder," or is it simply a "mathematical wonder"~?
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Blato ~\hyperlink{R22}{[R22]}
+
+  \vspl \item A. Torassa ~\hyperlink{R21}{[R21]}
+
+\end{itemize}
+
+\vsps \par \noindent In development~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Appendix IV}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Hamiltonian Mechanics}}\addcontentsline{toc}{subsubsection}{Hamiltonian Mechanics}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{General Observations}}\addcontentsline{toc}{subsubsection}{General Observations}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent In development~...
+
+\end{document}
