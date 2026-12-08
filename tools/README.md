@@ -42,6 +42,10 @@ Once you have your `.tex` file, you can compile it into a final PDF on your PC u
 
 ---
 
+> **Notice:** The development of the tools and scripts in the `tools/` folder has moved to its own dedicated repository: **[myHTML Suite](https://github.com/aphysica/myHTML/)**. This folder is kept temporarily for reference and will be removed in the next major update of the paper.
+
+---
+
 *Use script with caution — work-in-progress draft*
 
 *Developed by Alex and Gemini*
