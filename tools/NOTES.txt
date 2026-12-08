@@ -114,9 +114,17 @@ two details in mind when authoring:
 - Formal separation of every article into two zones: header and body.
 - Field extractor script (field-extractor-html.py): Automatically 
   extract data above <body> and id="my..." elements from any template file 
-  (index_identifier.html_mod) following these rules, including developer 
-  explanations commented with <!-- ... --> right below <html>.
+  (index_model.html) following these rules, including developer 
+  explanations commented with <!-- ... --> right below </html>.
 - Field injector script (field-injector-html.py): Populate those extracted 
-  fields into a new index.html file based on the index_identifier.html_mod 
+  fields into a new index.html file based on the index_model.html 
   template, then process the document body.
 ================================================================================
+
+
+> **Notice:** The development of the tools and scripts in the `tools/` folder 
+has moved to its own dedicated repository: 
+**[myHTML Suite](https://github.com/aphysica/myHTML/)**. This folder is kept 
+temporarily for reference and will be removed in the next major update of the 
+paper.
+
